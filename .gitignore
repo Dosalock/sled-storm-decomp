@@ -1,2 +1,3 @@
 extracted-iso/*
 !extracted-iso/.gitkeep
+!extracted-iso/slus_009.55.yaml
