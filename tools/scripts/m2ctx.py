@@ -20,16 +20,16 @@ CPP_FLAGS = [
 ]
 
 def import_c_file(in_file, macro, linemarker) -> str:
-    cpp_command = ["mipsel-none-gnu-cpp", "-P", "-dM", *CPP_FLAGS, in_file]
+    cpp_command = ["mipsel-none-elf-g++", "-P", "-dM", *CPP_FLAGS, in_file]
 
     if linemarker:
-        cpp_command2 = ["mipsel-none-gnu-cpp", *CPP_FLAGS, in_file]
+        cpp_command2 = ["mipsel-none-elf-g++", *CPP_FLAGS, in_file]
     else:
-        cpp_command2 = ["mipsel-none-gnu-cpp", "-P", *CPP_FLAGS, in_file]
+        cpp_command2 = ["mipsel-none-elf-g++", "-P", *CPP_FLAGS, in_file]
 
     if macro:
         with tempfile.NamedTemporaryFile(suffix=".c") as tmp:
-            stock_macros = subprocess.check_output(["mipsel-none-gnu-cpp", "-P", "-dM", tmp.name], cwd=root_dir, encoding="utf-8")
+            stock_macros = subprocess.check_output(["mipsel-none-elf-g++", "-P", "-dM", tmp.name], cwd=root_dir, encoding="utf-8")
 
     out_text = ""
     try:
