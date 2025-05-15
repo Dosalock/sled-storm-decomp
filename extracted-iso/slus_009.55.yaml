@@ -7,7 +7,6 @@ options:
   base_path: .
   platform: psx
   compiler: GCC
-
   asm_path: ../asm
   src_path: ../src
   # build_path: build
@@ -25,6 +24,8 @@ options:
   asm_function_macro: glabel
   asm_jtbl_label_macro: jlabel
   asm_data_macro: dlabel
+  create_asm_dependencies: true
+
 
   section_order: [".rodata", ".text", ".data", ".bss"]
   # auto_link_sections: [".data", ".rodata", ".bss"]
@@ -45,6 +46,15 @@ options:
   data_string_encoding: ASCII
   rodata_string_guesser_level: 2
   data_string_guesser_level: 2
+
+  
+
+  create_c_files: true
+  auto_decompile_empty_functions: true
+  do_c_func_detection: true
+
+
+  make_full_disasm_for_code: true
 segments:
   - name: header
     type: header
@@ -56,14 +66,14 @@ segments:
     vram: 0x80010000
     # bss_size: Please fill out this value when you figure out the bss size
     subsegments:
-      - [0x800, rodata, 800]
-      - [0x115C, rodata]
-      - [0x12A0, rodata]
-      - [0x1584, rodata]
-      - [0x19A8, rodata]
-      - [0x2184, rodata]
-      - [0x2EC8, rodata]
-      - [0x3934, rodata]
-      - [0x3DBC, asm, 3DBC] # estimated
-      - [0x8f4d0, data, 8f4d0] # estimated
+      - [0x800,  rodata, a3DBC]
+      - [0x115C, rodata, a3DBC]
+      - [0x12A0, rodata, a3DBC]
+      - [0x1584, rodata, a3DBC]
+      - [0x19A8, rodata, a3DBC]
+      - [0x2184, rodata, a3DBC]
+      - [0x2EC8, rodata, a3DBC]
+      - [0x3934, rodata, a3DBC]
+      - [0x3DBC, c, 3DBC] # estimated
+      - [0x8f4d0, data, "8f4d0"] # estimated
   - [0xB2000]

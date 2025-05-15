@@ -1,0 +1,573 @@
+.set noat      /* allow manual use of $at */
+.set noreorder /* don't insert nops after branches */
+
+dlabel func_80010000
+    /* 800 80010000 46726565 */ .word 0x65657246
+    /* 804 80010004 206D656D */ .word 0x6D656D20
+    /* 808 80010008 6F727920 */ .word 0x2079726F
+    /* 80C 8001000C 746F2073 */ .word 0x73206F74 /* invalid instruction */
+    /* 810 80010010 74617274 */ .word 0x74726174 /* invalid instruction */
+    /* 814 80010014 20776974 */ .word 0x74697720 /* invalid instruction */
+    /* 818 80010018 68203D20 */ .word 0x203D2068
+    /* 81C 8001001C 25640A00 */ .word 0x000A6425 /* invalid instruction */
+
+dlabel D_80010020
+    /* 820 80010020 43757272 */ .word 0x72727543 /* invalid instruction */
+    /* 824 80010024 656E7449 */ .word 0x49746E65 /* invalid instruction */
+    /* 828 80010028 74656D20 */ .word 0x206D6574
+    /* 82C 8001002C 3C204D45 */ .word 0x454D203C /* invalid instruction */
+    /* 830 80010030 4D5F4D41 */ .word 0x414D5F4D /* invalid instruction */
+    /* 834 80010034 585F424C */ .word 0x4C425F58 /* invalid instruction */
+    /* 838 80010038 4F434B53 */ .word 0x534B434F
+    /* 83C 8001003C 00000000 */ .word 0x00000000
+
+dlabel D_80010040
+    /* 840 80010040 72657175 */ .word 0x75716572 /* invalid instruction */
+    /* 844 80010044 65737465 */ .word 0x65747365
+    /* 848 80010048 64207669 */ .word 0x69762064
+    /* 84C 8001004C 63746F72 */ .word 0x726F7463 /* invalid instruction */
+    /* 850 80010050 7920616E */ .word 0x6E612079
+    /* 854 80010054 696D6174 */ .word 0x74616D69 /* invalid instruction */
+    /* 858 80010058 696F6E0A */ .word 0x0A6E6F69
+    /* 85C 8001005C 00000000 */ .word 0x00000000
+
+dlabel D_80010060
+    /* 860 80010060 72657175 */ .word 0x75716572 /* invalid instruction */
+    /* 864 80010064 65737465 */ .word 0x65747365
+    /* 868 80010068 64206C6F */ .word 0x6F6C2064
+    /* 86C 8001006C 6F736520 */ .word 0x2065736F
+    /* 870 80010070 616E696D */ .word 0x6D696E61
+    /* 874 80010074 6174696F */ .word 0x6F697461
+    /* 878 80010078 6E0A0000 */ .word 0x00000A6E /* invalid instruction */
+
+dlabel D_8001007C
+    /* 87C 8001007C 46617374 */ .word 0x74736146 /* invalid instruction */
+    /* 880 80010080 20537461 */ .word 0x61745320
+    /* 884 80010084 636B2069 */ .word 0x69206B63
+    /* 888 80010088 736E2774 */ .word 0x74276E73 /* invalid instruction */
+    /* 88C 8001008C 206F6E0A */ .word 0x0A6E6F20
+    /* 890 80010090 00000000 */ .word 0x00000000
+
+dlabel D_80010094
+    /* 894 80010094 46617374 */ .word 0x74736146 /* invalid instruction */
+    /* 898 80010098 20537461 */ .word 0x61745320
+    /* 89C 8001009C 636B2061 */ .word 0x61206B63
+    /* 8A0 800100A0 6C726561 */ .word 0x6165726C
+    /* 8A4 800100A4 6479206F */ .word 0x6F207964
+    /* 8A8 800100A8 6E0A0000 */ .word 0x00000A6E /* invalid instruction */
+
+dlabel D_800100AC
+    /* 8AC 800100AC 77652772 */ .word 0x72276577 /* invalid instruction */
+    /* 8B0 800100B0 65206865 */ .word 0x65682065
+    /* 8B4 800100B4 7265210A */ .word 0x0A216572
+    /* 8B8 800100B8 00000000 */ .word 0x00000000
+
+dlabel D_800100BC
+    /* 8BC 800100BC 4D4F4245 */ .word 0x45424F4D /* invalid instruction */
+    /* 8C0 800100C0 54544552 */ .word 0x52455454
+    /* 8C4 800100C4 2E584100 */ .word 0x0041582E
+
+dlabel D_800100C8
+    /* 8C8 800100C8 494E5452 */ .word 0x52544E49
+    /* 8CC 800100CC 4F2E5841 */ .word 0x41582E4F /* invalid instruction */
+    /* 8D0 800100D0 00000000 */ .word 0x00000000
+
+dlabel D_800100D4
+    /* 8D4 800100D4 6C6F6164 */ .word 0x64616F6C
+    /* 8D8 800100D8 2530326C */ .word 0x6C323025
+    /* 8DC 800100DC 642E6269 */ .word 0x69622E64
+    /* 8E0 800100E0 67000000 */ .word 0x00000067 /* invalid instruction */
+
+dlabel D_800100E4
+    /* 8E4 800100E4 42696720 */ .word 0x20676942
+    /* 8E8 800100E8 66696C65 */ .word 0x656C6966
+    /* 8EC 800100EC 20697320 */ .word 0x20736920
+    /* 8F0 800100F0 63616C6C */ .word 0x6C6C6163
+    /* 8F4 800100F4 65642025 */ .word 0x25206465
+    /* 8F8 800100F8 730A0000 */ .word 0x00000A73
+
+dlabel D_800100FC
+    /* 8FC 800100FC 53746172 */ .word 0x72617453 /* invalid instruction */
+    /* 900 80010100 7420696E */ .word 0x6E692074
+    /* 904 80010104 69746961 */ .word 0x61697469
+    /* 908 80010108 6C697369 */ .word 0x6973696C
+    /* 90C 8001010C 6E672E0A */ .word 0x0A2E676E
+    /* 910 80010110 00000000 */ .word 0x00000000
+
+dlabel D_80010114
+    /* 914 80010114 6A757374 */ .word 0x7473756A /* invalid instruction */
+    /* 918 80010118 20736565 */ .word 0x65657320
+    /* 91C 8001011C 64656420 */ .word 0x20646564
+    /* 920 80010120 72616E64 */ .word 0x646E6172
+    /* 924 80010124 20776974 */ .word 0x74697720 /* invalid instruction */
+    /* 928 80010128 68202564 */ .word 0x64252068
+    /* 92C 8001012C 0A000000 */ .word 0x0000000A
+    /* 930 80010130 6C6F6164 */ .word 0x64616F6C
+    /* 934 80010134 3534452E */ .word 0x2E453435
+    /* 938 80010138 70736800 */ .word 0x00687370
+    /* 93C 8001013C 6C6F6164 */ .word 0x64616F6C
+    /* 940 80010140 3533452E */ .word 0x2E453335
+    /* 944 80010144 70736800 */ .word 0x00687370
+    /* 948 80010148 6C6F6164 */ .word 0x64616F6C
+    /* 94C 8001014C 3532452E */ .word 0x2E453235
+    /* 950 80010150 70736800 */ .word 0x00687370
+    /* 954 80010154 6C6F6164 */ .word 0x64616F6C
+    /* 958 80010158 3531452E */ .word 0x2E453135
+    /* 95C 8001015C 70736800 */ .word 0x00687370
+    /* 960 80010160 6C6F6164 */ .word 0x64616F6C
+    /* 964 80010164 3534442E */ .word 0x2E443435
+    /* 968 80010168 70736800 */ .word 0x00687370
+    /* 96C 8001016C 6C6F6164 */ .word 0x64616F6C
+    /* 970 80010170 3533442E */ .word 0x2E443335
+    /* 974 80010174 70736800 */ .word 0x00687370
+    /* 978 80010178 6C6F6164 */ .word 0x64616F6C
+    /* 97C 8001017C 3532442E */ .word 0x2E443235
+    /* 980 80010180 70736800 */ .word 0x00687370
+    /* 984 80010184 6C6F6164 */ .word 0x64616F6C
+    /* 988 80010188 3531442E */ .word 0x2E443135
+    /* 98C 8001018C 70736800 */ .word 0x00687370
+    /* 990 80010190 6C6F6164 */ .word 0x64616F6C
+    /* 994 80010194 3534432E */ .word 0x2E433435
+    /* 998 80010198 70736800 */ .word 0x00687370
+    /* 99C 8001019C 6C6F6164 */ .word 0x64616F6C
+    /* 9A0 800101A0 3533432E */ .word 0x2E433335
+    /* 9A4 800101A4 70736800 */ .word 0x00687370
+    /* 9A8 800101A8 6C6F6164 */ .word 0x64616F6C
+    /* 9AC 800101AC 3532432E */ .word 0x2E433235
+    /* 9B0 800101B0 70736800 */ .word 0x00687370
+    /* 9B4 800101B4 6C6F6164 */ .word 0x64616F6C
+    /* 9B8 800101B8 3531432E */ .word 0x2E433135
+    /* 9BC 800101BC 70736800 */ .word 0x00687370
+    /* 9C0 800101C0 6C6F6164 */ .word 0x64616F6C
+    /* 9C4 800101C4 3534422E */ .word 0x2E423435
+    /* 9C8 800101C8 70736800 */ .word 0x00687370
+    /* 9CC 800101CC 6C6F6164 */ .word 0x64616F6C
+    /* 9D0 800101D0 3533422E */ .word 0x2E423335
+    /* 9D4 800101D4 70736800 */ .word 0x00687370
+    /* 9D8 800101D8 6C6F6164 */ .word 0x64616F6C
+    /* 9DC 800101DC 3532422E */ .word 0x2E423235
+    /* 9E0 800101E0 70736800 */ .word 0x00687370
+    /* 9E4 800101E4 6C6F6164 */ .word 0x64616F6C
+    /* 9E8 800101E8 3531422E */ .word 0x2E423135
+    /* 9EC 800101EC 70736800 */ .word 0x00687370
+    /* 9F0 800101F0 6C6F6164 */ .word 0x64616F6C
+    /* 9F4 800101F4 3534412E */ .word 0x2E413435
+    /* 9F8 800101F8 70736800 */ .word 0x00687370
+    /* 9FC 800101FC 6C6F6164 */ .word 0x64616F6C
+    /* A00 80010200 3533412E */ .word 0x2E413335
+    /* A04 80010204 70736800 */ .word 0x00687370
+    /* A08 80010208 6C6F6164 */ .word 0x64616F6C
+    /* A0C 8001020C 3532412E */ .word 0x2E413235
+    /* A10 80010210 70736800 */ .word 0x00687370
+    /* A14 80010214 6C6F6164 */ .word 0x64616F6C
+    /* A18 80010218 3531412E */ .word 0x2E413135
+    /* A1C 8001021C 70736800 */ .word 0x00687370
+    /* A20 80010220 6C6F6164 */ .word 0x64616F6C
+    /* A24 80010224 3534392E */ .word 0x2E393435
+    /* A28 80010228 70736800 */ .word 0x00687370
+    /* A2C 8001022C 6C6F6164 */ .word 0x64616F6C
+    /* A30 80010230 3533392E */ .word 0x2E393335
+    /* A34 80010234 70736800 */ .word 0x00687370
+    /* A38 80010238 6C6F6164 */ .word 0x64616F6C
+    /* A3C 8001023C 3532392E */ .word 0x2E393235
+    /* A40 80010240 70736800 */ .word 0x00687370
+    /* A44 80010244 6C6F6164 */ .word 0x64616F6C
+    /* A48 80010248 3531392E */ .word 0x2E393135
+    /* A4C 8001024C 70736800 */ .word 0x00687370
+    /* A50 80010250 6C6F6164 */ .word 0x64616F6C
+    /* A54 80010254 3534382E */ .word 0x2E383435
+    /* A58 80010258 70736800 */ .word 0x00687370
+    /* A5C 8001025C 6C6F6164 */ .word 0x64616F6C
+    /* A60 80010260 3533382E */ .word 0x2E383335
+    /* A64 80010264 70736800 */ .word 0x00687370
+    /* A68 80010268 6C6F6164 */ .word 0x64616F6C
+    /* A6C 8001026C 3532382E */ .word 0x2E383235
+    /* A70 80010270 70736800 */ .word 0x00687370
+    /* A74 80010274 6C6F6164 */ .word 0x64616F6C
+    /* A78 80010278 3531382E */ .word 0x2E383135
+    /* A7C 8001027C 70736800 */ .word 0x00687370
+    /* A80 80010280 6C6F6164 */ .word 0x64616F6C
+    /* A84 80010284 3534372E */ .word 0x2E373435
+    /* A88 80010288 70736800 */ .word 0x00687370
+    /* A8C 8001028C 6C6F6164 */ .word 0x64616F6C
+    /* A90 80010290 3533372E */ .word 0x2E373335
+    /* A94 80010294 70736800 */ .word 0x00687370
+    /* A98 80010298 6C6F6164 */ .word 0x64616F6C
+    /* A9C 8001029C 3532372E */ .word 0x2E373235
+    /* AA0 800102A0 70736800 */ .word 0x00687370
+    /* AA4 800102A4 6C6F6164 */ .word 0x64616F6C
+    /* AA8 800102A8 3531372E */ .word 0x2E373135
+    /* AAC 800102AC 70736800 */ .word 0x00687370
+    /* AB0 800102B0 6C6F6164 */ .word 0x64616F6C
+    /* AB4 800102B4 3534362E */ .word 0x2E363435
+    /* AB8 800102B8 70736800 */ .word 0x00687370
+    /* ABC 800102BC 6C6F6164 */ .word 0x64616F6C
+    /* AC0 800102C0 3533362E */ .word 0x2E363335
+    /* AC4 800102C4 70736800 */ .word 0x00687370
+    /* AC8 800102C8 6C6F6164 */ .word 0x64616F6C
+    /* ACC 800102CC 3532362E */ .word 0x2E363235
+    /* AD0 800102D0 70736800 */ .word 0x00687370
+    /* AD4 800102D4 6C6F6164 */ .word 0x64616F6C
+    /* AD8 800102D8 3531362E */ .word 0x2E363135
+    /* ADC 800102DC 70736800 */ .word 0x00687370
+    /* AE0 800102E0 6C6F6164 */ .word 0x64616F6C
+    /* AE4 800102E4 3534352E */ .word 0x2E353435
+    /* AE8 800102E8 70736800 */ .word 0x00687370
+    /* AEC 800102EC 6C6F6164 */ .word 0x64616F6C
+    /* AF0 800102F0 3533352E */ .word 0x2E353335
+    /* AF4 800102F4 70736800 */ .word 0x00687370
+    /* AF8 800102F8 6C6F6164 */ .word 0x64616F6C
+    /* AFC 800102FC 3532352E */ .word 0x2E353235
+    /* B00 80010300 70736800 */ .word 0x00687370
+    /* B04 80010304 6C6F6164 */ .word 0x64616F6C
+    /* B08 80010308 3531352E */ .word 0x2E353135
+    /* B0C 8001030C 70736800 */ .word 0x00687370
+    /* B10 80010310 6C6F6164 */ .word 0x64616F6C
+    /* B14 80010314 3534342E */ .word 0x2E343435
+    /* B18 80010318 70736800 */ .word 0x00687370
+    /* B1C 8001031C 6C6F6164 */ .word 0x64616F6C
+    /* B20 80010320 3533342E */ .word 0x2E343335
+    /* B24 80010324 70736800 */ .word 0x00687370
+    /* B28 80010328 6C6F6164 */ .word 0x64616F6C
+    /* B2C 8001032C 3532342E */ .word 0x2E343235
+    /* B30 80010330 70736800 */ .word 0x00687370
+    /* B34 80010334 6C6F6164 */ .word 0x64616F6C
+    /* B38 80010338 3531342E */ .word 0x2E343135
+    /* B3C 8001033C 70736800 */ .word 0x00687370
+    /* B40 80010340 6C6F6164 */ .word 0x64616F6C
+    /* B44 80010344 3534332E */ .word 0x2E333435
+    /* B48 80010348 70736800 */ .word 0x00687370
+    /* B4C 8001034C 6C6F6164 */ .word 0x64616F6C
+    /* B50 80010350 3533332E */ .word 0x2E333335
+    /* B54 80010354 70736800 */ .word 0x00687370
+    /* B58 80010358 6C6F6164 */ .word 0x64616F6C
+    /* B5C 8001035C 3532332E */ .word 0x2E333235
+    /* B60 80010360 70736800 */ .word 0x00687370
+    /* B64 80010364 6C6F6164 */ .word 0x64616F6C
+    /* B68 80010368 3531332E */ .word 0x2E333135
+    /* B6C 8001036C 70736800 */ .word 0x00687370
+    /* B70 80010370 6C6F6164 */ .word 0x64616F6C
+    /* B74 80010374 3534322E */ .word 0x2E323435
+    /* B78 80010378 70736800 */ .word 0x00687370
+    /* B7C 8001037C 6C6F6164 */ .word 0x64616F6C
+    /* B80 80010380 3533322E */ .word 0x2E323335
+    /* B84 80010384 70736800 */ .word 0x00687370
+    /* B88 80010388 6C6F6164 */ .word 0x64616F6C
+    /* B8C 8001038C 3532322E */ .word 0x2E323235
+    /* B90 80010390 70736800 */ .word 0x00687370
+    /* B94 80010394 6C6F6164 */ .word 0x64616F6C
+    /* B98 80010398 3531322E */ .word 0x2E323135
+    /* B9C 8001039C 70736800 */ .word 0x00687370
+    /* BA0 800103A0 6C6F6164 */ .word 0x64616F6C
+    /* BA4 800103A4 3534312E */ .word 0x2E313435
+    /* BA8 800103A8 70736800 */ .word 0x00687370
+    /* BAC 800103AC 6C6F6164 */ .word 0x64616F6C
+    /* BB0 800103B0 3533312E */ .word 0x2E313335
+    /* BB4 800103B4 70736800 */ .word 0x00687370
+    /* BB8 800103B8 6C6F6164 */ .word 0x64616F6C
+    /* BBC 800103BC 3532312E */ .word 0x2E313235
+    /* BC0 800103C0 70736800 */ .word 0x00687370
+    /* BC4 800103C4 6C6F6164 */ .word 0x64616F6C
+    /* BC8 800103C8 3531312E */ .word 0x2E313135
+    /* BCC 800103CC 70736800 */ .word 0x00687370
+    /* BD0 800103D0 6C6F6164 */ .word 0x64616F6C
+    /* BD4 800103D4 3534302E */ .word 0x2E303435
+    /* BD8 800103D8 70736800 */ .word 0x00687370
+    /* BDC 800103DC 6C6F6164 */ .word 0x64616F6C
+    /* BE0 800103E0 3533302E */ .word 0x2E303335
+    /* BE4 800103E4 70736800 */ .word 0x00687370
+    /* BE8 800103E8 6C6F6164 */ .word 0x64616F6C
+    /* BEC 800103EC 3532302E */ .word 0x2E303235
+    /* BF0 800103F0 70736800 */ .word 0x00687370
+    /* BF4 800103F4 6C6F6164 */ .word 0x64616F6C
+    /* BF8 800103F8 3531302E */ .word 0x2E303135
+    /* BFC 800103FC 70736800 */ .word 0x00687370
+    /* C00 80010400 6C6F6164 */ .word 0x64616F6C
+    /* C04 80010404 41342E70 */ .word 0x702E3441 /* invalid instruction */
+    /* C08 80010408 73680000 */ .word 0x00006873
+    /* C0C 8001040C 6C6F6164 */ .word 0x64616F6C
+    /* C10 80010410 41332E70 */ .word 0x702E3341 /* invalid instruction */
+    /* C14 80010414 73680000 */ .word 0x00006873
+    /* C18 80010418 6C6F6164 */ .word 0x64616F6C
+    /* C1C 8001041C 41322E70 */ .word 0x702E3241 /* invalid instruction */
+    /* C20 80010420 73680000 */ .word 0x00006873
+    /* C24 80010424 6C6F6164 */ .word 0x64616F6C
+    /* C28 80010428 41312E70 */ .word 0x702E3141 /* invalid instruction */
+    /* C2C 8001042C 73680000 */ .word 0x00006873
+    /* C30 80010430 6C6F6164 */ .word 0x64616F6C
+    /* C34 80010434 39342E70 */ .word 0x702E3439 /* invalid instruction */
+    /* C38 80010438 73680000 */ .word 0x00006873
+    /* C3C 8001043C 6C6F6164 */ .word 0x64616F6C
+    /* C40 80010440 39332E70 */ .word 0x702E3339 /* invalid instruction */
+    /* C44 80010444 73680000 */ .word 0x00006873
+    /* C48 80010448 6C6F6164 */ .word 0x64616F6C
+    /* C4C 8001044C 39322E70 */ .word 0x702E3239 /* invalid instruction */
+    /* C50 80010450 73680000 */ .word 0x00006873
+    /* C54 80010454 6C6F6164 */ .word 0x64616F6C
+    /* C58 80010458 39312E70 */ .word 0x702E3139 /* invalid instruction */
+    /* C5C 8001045C 73680000 */ .word 0x00006873
+    /* C60 80010460 6C6F6164 */ .word 0x64616F6C
+    /* C64 80010464 38342E70 */ .word 0x702E3438 /* invalid instruction */
+    /* C68 80010468 73680000 */ .word 0x00006873
+    /* C6C 8001046C 6C6F6164 */ .word 0x64616F6C
+    /* C70 80010470 38332E70 */ .word 0x702E3338 /* invalid instruction */
+    /* C74 80010474 73680000 */ .word 0x00006873
+    /* C78 80010478 6C6F6164 */ .word 0x64616F6C
+    /* C7C 8001047C 38322E70 */ .word 0x702E3238 /* invalid instruction */
+    /* C80 80010480 73680000 */ .word 0x00006873
+    /* C84 80010484 6C6F6164 */ .word 0x64616F6C
+    /* C88 80010488 38312E70 */ .word 0x702E3138 /* invalid instruction */
+    /* C8C 8001048C 73680000 */ .word 0x00006873
+    /* C90 80010490 6C6F6164 */ .word 0x64616F6C
+    /* C94 80010494 37342E70 */ .word 0x702E3437 /* invalid instruction */
+    /* C98 80010498 73680000 */ .word 0x00006873
+    /* C9C 8001049C 6C6F6164 */ .word 0x64616F6C
+    /* CA0 800104A0 37332E70 */ .word 0x702E3337 /* invalid instruction */
+    /* CA4 800104A4 73680000 */ .word 0x00006873
+    /* CA8 800104A8 6C6F6164 */ .word 0x64616F6C
+    /* CAC 800104AC 37322E70 */ .word 0x702E3237 /* invalid instruction */
+    /* CB0 800104B0 73680000 */ .word 0x00006873
+    /* CB4 800104B4 6C6F6164 */ .word 0x64616F6C
+    /* CB8 800104B8 37312E70 */ .word 0x702E3137 /* invalid instruction */
+    /* CBC 800104BC 73680000 */ .word 0x00006873
+    /* CC0 800104C0 6C6F6164 */ .word 0x64616F6C
+    /* CC4 800104C4 36342E70 */ .word 0x702E3436 /* invalid instruction */
+    /* CC8 800104C8 73680000 */ .word 0x00006873
+    /* CCC 800104CC 6C6F6164 */ .word 0x64616F6C
+    /* CD0 800104D0 36332E70 */ .word 0x702E3336 /* invalid instruction */
+    /* CD4 800104D4 73680000 */ .word 0x00006873
+    /* CD8 800104D8 6C6F6164 */ .word 0x64616F6C
+    /* CDC 800104DC 36322E70 */ .word 0x702E3236 /* invalid instruction */
+    /* CE0 800104E0 73680000 */ .word 0x00006873
+    /* CE4 800104E4 6C6F6164 */ .word 0x64616F6C
+    /* CE8 800104E8 36312E70 */ .word 0x702E3136 /* invalid instruction */
+    /* CEC 800104EC 73680000 */ .word 0x00006873
+    /* CF0 800104F0 6C6F6164 */ .word 0x64616F6C
+    /* CF4 800104F4 35342E70 */ .word 0x702E3435 /* invalid instruction */
+    /* CF8 800104F8 73680000 */ .word 0x00006873
+    /* CFC 800104FC 6C6F6164 */ .word 0x64616F6C
+    /* D00 80010500 35332E70 */ .word 0x702E3335 /* invalid instruction */
+    /* D04 80010504 73680000 */ .word 0x00006873
+    /* D08 80010508 6C6F6164 */ .word 0x64616F6C
+    /* D0C 8001050C 35322E70 */ .word 0x702E3235 /* invalid instruction */
+    /* D10 80010510 73680000 */ .word 0x00006873
+    /* D14 80010514 6C6F6164 */ .word 0x64616F6C
+    /* D18 80010518 35312E70 */ .word 0x702E3135 /* invalid instruction */
+    /* D1C 8001051C 73680000 */ .word 0x00006873
+    /* D20 80010520 6C6F6164 */ .word 0x64616F6C
+    /* D24 80010524 34342E70 */ .word 0x702E3434 /* invalid instruction */
+    /* D28 80010528 73680000 */ .word 0x00006873
+    /* D2C 8001052C 6C6F6164 */ .word 0x64616F6C
+    /* D30 80010530 34332E70 */ .word 0x702E3334 /* invalid instruction */
+    /* D34 80010534 73680000 */ .word 0x00006873
+    /* D38 80010538 6C6F6164 */ .word 0x64616F6C
+    /* D3C 8001053C 34322E70 */ .word 0x702E3234 /* invalid instruction */
+    /* D40 80010540 73680000 */ .word 0x00006873
+    /* D44 80010544 6C6F6164 */ .word 0x64616F6C
+    /* D48 80010548 34312E70 */ .word 0x702E3134 /* invalid instruction */
+    /* D4C 8001054C 73680000 */ .word 0x00006873
+    /* D50 80010550 6C6F6164 */ .word 0x64616F6C
+    /* D54 80010554 33342E70 */ .word 0x702E3433 /* invalid instruction */
+    /* D58 80010558 73680000 */ .word 0x00006873
+    /* D5C 8001055C 6C6F6164 */ .word 0x64616F6C
+    /* D60 80010560 33332E70 */ .word 0x702E3333 /* invalid instruction */
+    /* D64 80010564 73680000 */ .word 0x00006873
+    /* D68 80010568 6C6F6164 */ .word 0x64616F6C
+    /* D6C 8001056C 33322E70 */ .word 0x702E3233 /* invalid instruction */
+    /* D70 80010570 73680000 */ .word 0x00006873
+    /* D74 80010574 6C6F6164 */ .word 0x64616F6C
+    /* D78 80010578 33312E70 */ .word 0x702E3133 /* invalid instruction */
+    /* D7C 8001057C 73680000 */ .word 0x00006873
+    /* D80 80010580 6C6F6164 */ .word 0x64616F6C
+    /* D84 80010584 32342E70 */ .word 0x702E3432 /* invalid instruction */
+    /* D88 80010588 73680000 */ .word 0x00006873
+    /* D8C 8001058C 6C6F6164 */ .word 0x64616F6C
+    /* D90 80010590 32332E70 */ .word 0x702E3332 /* invalid instruction */
+    /* D94 80010594 73680000 */ .word 0x00006873
+    /* D98 80010598 6C6F6164 */ .word 0x64616F6C
+    /* D9C 8001059C 32322E70 */ .word 0x702E3232 /* invalid instruction */
+    /* DA0 800105A0 73680000 */ .word 0x00006873
+    /* DA4 800105A4 6C6F6164 */ .word 0x64616F6C
+    /* DA8 800105A8 32312E70 */ .word 0x702E3132 /* invalid instruction */
+    /* DAC 800105AC 73680000 */ .word 0x00006873
+
+dlabel D_800105B0
+    /* DB0 800105B0 6C6F6164 */ .word 0x64616F6C
+    /* DB4 800105B4 312E7073 */ .word 0x73702E31 /* invalid instruction */
+    /* DB8 800105B8 68000000 */ .word 0x00000068 /* invalid instruction */
+
+dlabel D_800105BC
+    /* DBC 800105BC 59000000 */ .word 0x00000059 /* invalid instruction */
+    /* DC0 800105C0 47000000 */ .word 0x00000047 /* invalid instruction */
+    /* DC4 800105C4 28000000 */ .word 0x00000028 /* invalid instruction */
+    /* DC8 800105C8 64000000 */ .word 0x00000064 /* invalid instruction */
+    /* DCC 800105CC 00000000 */ .word 0x00000000
+    /* DD0 800105D0 47000000 */ .word 0x00000047 /* invalid instruction */
+    /* DD4 800105D4 32000000 */ .word 0x00000032
+    /* DD8 800105D8 59000000 */ .word 0x00000059 /* invalid instruction */
+    /* DDC 800105DC 27000000 */ .word 0x00000027
+    /* DE0 800105E0 14000000 */ .word 0x00000014
+    /* DE4 800105E4 5A000000 */ .word 0x0000005A /* invalid instruction */
+    /* DE8 800105E8 5A000000 */ .word 0x0000005A /* invalid instruction */
+
+dlabel D_800105EC
+    /* DEC 800105EC 636F6C6F */ .word 0x6F6C6F63
+    /* DF0 800105F0 72203E3D */ .word 0x3D3E2072 /* invalid instruction */
+    /* DF4 800105F4 20300000 */ .word 0x00003020
+
+dlabel D_800105F8
+    /* DF8 800105F8 636F6C6F */ .word 0x6F6C6F63
+    /* DFC 800105FC 72203C20 */ .word 0x203C2072
+    /* E00 80010600 34000000 */ .word 0x00000034
+
+dlabel D_80010604
+    /* E04 80010604 00001900 */ .word 0x00190000
+    /* E08 80010608 32004B00 */ .word 0x004B0032
+    /* E0C 8001060C 64007D00 */ .word 0x007D0064 /* invalid instruction */
+
+dlabel D_80010610
+    /* E10 80010610 4C656674 */ .word 0x7466654C /* invalid instruction */
+    /* E14 80010614 4172726F */ .word 0x6F727241
+    /* E18 80010618 77203C20 */ .word 0x203C2077
+    /* E1C 8001061C 4D41585F */ .word 0x5F58414D /* invalid instruction */
+    /* E20 80010620 42555454 */ .word 0x54545542
+    /* E24 80010624 4F4E5F41 */ .word 0x415F4E4F /* invalid instruction */
+    /* E28 80010628 52524F57 */ .word 0x574F5252
+    /* E2C 8001062C 53000000 */ .word 0x00000053 /* invalid instruction */
+
+dlabel D_80010630
+    /* E30 80010630 52696768 */ .word 0x68676952
+    /* E34 80010634 74417272 */ .word 0x72724174 /* invalid instruction */
+    /* E38 80010638 6F77203C */ .word 0x3C20776F /* invalid instruction */
+    /* E3C 8001063C 204D4158 */ .word 0x58414D20 /* invalid instruction */
+    /* E40 80010640 5F425554 */ .word 0x5455425F
+    /* E44 80010644 544F4E5F */ .word 0x5F4E4F54 /* invalid instruction */
+    /* E48 80010648 4152524F */ .word 0x4F525241 /* invalid instruction */
+    /* E4C 8001064C 57530000 */ .word 0x00005357 /* invalid instruction */
+
+dlabel D_80010650
+    /* E50 80010650 77686963 */ .word 0x63696877
+    /* E54 80010654 68486967 */ .word 0x67694868
+    /* E58 80010658 686C6967 */ .word 0x67696C68
+    /* E5C 8001065C 6874203C */ .word 0x3C207468 /* invalid instruction */
+    /* E60 80010660 204D4158 */ .word 0x58414D20 /* invalid instruction */
+    /* E64 80010664 5F425554 */ .word 0x5455425F
+    /* E68 80010668 544F4E5F */ .word 0x5F4E4F54 /* invalid instruction */
+    /* E6C 8001066C 4152524F */ .word 0x4F525241 /* invalid instruction */
+    /* E70 80010670 57530000 */ .word 0x00005357 /* invalid instruction */
+
+dlabel D_80010674
+    /* E74 80010674 77686963 */ .word 0x63696877
+    /* E78 80010678 68486967 */ .word 0x67694868
+    /* E7C 8001067C 686C6967 */ .word 0x67696C68
+    /* E80 80010680 6874203E */ .word 0x3E207468 /* invalid instruction */
+    /* E84 80010684 3D203000 */ .word 0x0030203D /* invalid instruction */
+
+dlabel D_80010688
+    /* E88 80010688 0000FFFF */ .word 0xFFFF0000
+    /* E8C 8001068C 00000000 */ .word 0x00000000
+    /* E90 80010690 00000000 */ .word 0x00000000
+    /* E94 80010694 00000000 */ .word 0x00000000
+    /* E98 80010698 00000000 */ .word 0x00000000
+    /* E9C 8001069C 09000200 */ .word 0x00020009 /* invalid instruction */
+    /* EA0 800106A0 01000800 */ .word 0x00080001 /* invalid instruction */
+
+dlabel D_800106A4
+    /* EA4 800106A4 92003900 */ .word 0x00390092 /* invalid instruction */
+    /* EA8 800106A8 92005200 */ .word 0x00520092 /* invalid instruction */
+    /* EAC 800106AC 92006B00 */ .word 0x006B0092 /* invalid instruction */
+    /* EB0 800106B0 92008400 */ .word 0x00840092 /* invalid instruction */
+    /* EB4 800106B4 92009D00 */ .word 0x009D0092 /* invalid instruction */
+    /* EB8 800106B8 9200B600 */ .word 0x00B60092 /* invalid instruction */
+
+dlabel D_800106BC
+    /* EBC 800106BC 19003900 */ .word 0x00390019
+    /* EC0 800106C0 59007900 */ .word 0x00790059 /* invalid instruction */
+    /* EC4 800106C4 9900B800 */ .word 0x00B80099 /* invalid instruction */
+    /* EC8 800106C8 D800F800 */ .word 0x00F800D8 /* invalid instruction */
+    /* ECC 800106CC FA000000 */ .word 0x000000FA
+
+dlabel D_800106D0
+    /* ED0 800106D0 6C6F6164 */ .word 0x64616F6C
+    /* ED4 800106D4 30302E62 */ .word 0x622E3030
+    /* ED8 800106D8 69670000 */ .word 0x00006769 /* invalid instruction */
+
+dlabel D_800106DC
+    /* EDC 800106DC 4C656674 */ .word 0x7466654C /* invalid instruction */
+    /* EE0 800106E0 203C204D */ .word 0x4D203C20 /* invalid instruction */
+    /* EE4 800106E4 41585F42 */ .word 0x425F5841 /* invalid instruction */
+    /* EE8 800106E8 5554544F */ .word 0x4F545455 /* invalid instruction */
+    /* EEC 800106EC 4E5F4152 */ .word 0x52415F4E
+    /* EF0 800106F0 524F5753 */ .word 0x53574F52
+    /* EF4 800106F4 00000000 */ .word 0x00000000
+
+dlabel D_800106F8
+    /* EF8 800106F8 52696768 */ .word 0x68676952
+    /* EFC 800106FC 74203C20 */ .word 0x203C2074
+    /* F00 80010700 4D41585F */ .word 0x5F58414D /* invalid instruction */
+    /* F04 80010704 42555454 */ .word 0x54545542
+    /* F08 80010708 4F4E5F41 */ .word 0x415F4E4F /* invalid instruction */
+    /* F0C 8001070C 52524F57 */ .word 0x574F5252
+    /* F10 80010710 53000000 */ .word 0x00000053 /* invalid instruction */
+
+dlabel D_80010714
+    /* F14 80010714 6C6F6164 */ .word 0x64616F6C
+    /* F18 80010718 33522E70 */ .word 0x702E5233 /* invalid instruction */
+    /* F1C 8001071C 73680000 */ .word 0x00006873
+
+dlabel D_80010720
+    /* F20 80010720 6C6F6164 */ .word 0x64616F6C
+    /* F24 80010724 33432E70 */ .word 0x702E4333 /* invalid instruction */
+    /* F28 80010728 73680000 */ .word 0x00006873
+
+dlabel D_8001072C
+    /* F2C 8001072C 6C6F6164 */ .word 0x64616F6C
+    /* F30 80010730 33542E70 */ .word 0x702E5433 /* invalid instruction */
+    /* F34 80010734 73680000 */ .word 0x00006873
+
+dlabel D_80010738
+    /* F38 80010738 6C6F6164 */ .word 0x64616F6C
+    /* F3C 8001073C 33462E70 */ .word 0x702E4633 /* invalid instruction */
+    /* F40 80010740 73680000 */ .word 0x00006873
+
+dlabel D_80010744
+    /* F44 80010744 6C6F6164 */ .word 0x64616F6C
+    /* F48 80010748 33472E70 */ .word 0x702E4733 /* invalid instruction */
+    /* F4C 8001074C 73680000 */ .word 0x00006873
+
+dlabel D_80010750
+    /* F50 80010750 6C6F6164 */ .word 0x64616F6C
+    /* F54 80010754 334A2E70 */ .word 0x702E4A33 /* invalid instruction */
+    /* F58 80010758 73680000 */ .word 0x00006873
+
+dlabel D_8001075C
+    /* F5C 8001075C 6C6F6164 */ .word 0x64616F6C
+    /* F60 80010760 33592E70 */ .word 0x702E5933 /* invalid instruction */
+    /* F64 80010764 73680000 */ .word 0x00006873
+
+dlabel D_80010768
+    /* F68 80010768 6C6F6164 */ .word 0x64616F6C
+    /* F6C 8001076C 33532E70 */ .word 0x702E5333 /* invalid instruction */
+    /* F70 80010770 73680000 */ .word 0x00006873
+
+dlabel D_80010774
+    /* F74 80010774 6C6F6164 */ .word 0x64616F6C
+    /* F78 80010778 334D2E70 */ .word 0x702E4D33 /* invalid instruction */
+    /* F7C 8001077C 73680000 */ .word 0x00006873
+
+dlabel D_80010780
+    /* F80 80010780 6C6F6164 */ .word 0x64616F6C
+    /* F84 80010784 33412E70 */ .word 0x702E4133 /* invalid instruction */
+    /* F88 80010788 73680000 */ .word 0x00006873
+
+dlabel D_8001078C
+    /* F8C 8001078C 6C6F6164 */ .word 0x64616F6C
+    /* F90 80010790 33422E70 */ .word 0x702E4233 /* invalid instruction */
+    /* F94 80010794 73680000 */ .word 0x00006873
+
+dlabel D_80010798
+    /* F98 80010798 6C6F6164 */ .word 0x64616F6C
+    /* F9C 8001079C 334C2E70 */ .word 0x702E4C33 /* invalid instruction */
+    /* FA0 800107A0 73680000 */ .word 0x00006873
+    /* FA4 800107A4 00000000 */ .word 0x00000000
+.size func_80010000, . - func_80010000
