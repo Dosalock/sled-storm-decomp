@@ -1,5 +1,7 @@
 /* printf */
 extern void func_8002D588(char *arg0);
+/* strstr */
+extern char *func_80084820(char *string1, char *string2);
 extern int func_80084900(char *inp, ...);
 extern void func_8008DC00(int a, int b);
 extern int func_8008E1CC();

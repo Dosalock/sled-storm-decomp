@@ -12,10 +12,14 @@ These are .gitsubmodule dependencies
 Out of these the bread and butter is [splat](https://github.com/ethteck/splat) and [m2c](https://github.com/matt-kempster/m2c)
 ## Compiler and assembler
 
-* GCC version 2.8.1 - 2.95.2
-* apsx version 1.05 - 2.86
+* gcc version 2.7.2-97040
+* apsx version 2.67
 
-Currently `PSYQ4.3 (gcc 2.8.0 + aspsx 2.77)` works on [https://decomp.me](https://decomp.me).
+#### flags
+`-O2 -g -fsigned-char -mel`
+
+Currently `gcc 2.7.2-97040 + apsx version 2.67 (CCPSX)` works on [https://decomp.me](https://decomp.me).
+
 
 ## Enviroments
 The previously mentioned [decomp.me](https://decomp.me) is super, makes changes diffing assembly a breeze as well as the ability to share the ['scratch'](https://decomp.me/faq) with others.
