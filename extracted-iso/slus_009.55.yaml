@@ -75,5 +75,5 @@ segments:
       - [0x2EC8, rodata, a3DBC]
       - [0x3934, rodata, a3DBC]
       - [0x3DBC, c, 3DBC] # estimated
-      - [0x8f4d0, data, "8f4d0"] # estimated
+      - [0xпп8f4d0, data, "8f4d0"] # estimated
   - [0xB2000]
