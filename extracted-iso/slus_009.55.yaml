@@ -60,20 +60,28 @@ segments:
     type: header
     start: 0x0
 
+    
+    # Ghidra adresses are offset; do ( ghidra_address - 0x8000F800) 
+    # to get the proper subsegment address. 
+    #
+    # Ex. start of .text in ghidra = 0x800135BC
+    # 0x800135BC - 0x8000F800 = 3DBC
+  
   - name: main
     type: code
     start: 0x800
     vram: 0x80010000
-    # bss_size: Please fill out this value when you figure out the bss size
+    bss_size: 0x2D40  
     subsegments:
-      - [0x800,  rodata, a3DBC]
-      - [0x115C, rodata, a3DBC]
-      - [0x12A0, rodata, a3DBC]
-      - [0x1584, rodata, a3DBC]
-      - [0x19A8, rodata, a3DBC]
-      - [0x2184, rodata, a3DBC]
-      - [0x2EC8, rodata, a3DBC]
-      - [0x3934, rodata, a3DBC]
-      - [0x3DBC, c, 3DBC] # estimated
-      - [0xпп8f4d0, data, "8f4d0"] # estimated
+      - [0x800,  rodata, rodata]
+      - [0x115C, rodata, rodata]
+      - [0x12A0, rodata, rodata]
+      - [0x1584, rodata, rodata]
+      - [0x19A8, rodata, rodata]
+      - [0x2184, rodata, rodata]
+      - [0x2EC8, rodata, rodata]
+      - [0x3934, rodata, rodata]
+      - [0x3DBC, c, 3DBC] 
+      - [0x9328C, data, "data"] 
+      - [0xB2208, bss, "bss"]
   - [0xB2000]
