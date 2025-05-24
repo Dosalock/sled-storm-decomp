@@ -175,15 +175,15 @@ glabel func_80060058
     /* 50AD0 800602D0 08008DA0 */  sb         $t5, 0x8($a0)
     /* 50AD4 800602D4 2120C003 */  addu       $a0, $fp, $zero
     /* 50AD8 800602D8 0C80053C */  lui        $a1, %hi(D_800C08A8)
-    /* 50ADC 800602DC 9C11020C */  jal        func_80084670
+    /* 50ADC 800602DC 9C11020C */  jal        strcat
     /* 50AE0 800602E0 A808A524 */   addiu     $a1, $a1, %lo(D_800C08A8)
     /* 50AE4 800602E4 2120C003 */  addu       $a0, $fp, $zero
     /* 50AE8 800602E8 0180053C */  lui        $a1, %hi(D_80011E60)
-    /* 50AEC 800602EC 9C11020C */  jal        func_80084670
+    /* 50AEC 800602EC 9C11020C */  jal        strcat
     /* 50AF0 800602F0 601EA524 */   addiu     $a1, $a1, %lo(D_80011E60)
-    /* 50AF4 800602F4 7166010C */  jal        func_800599C4
+    /* 50AF4 800602F4 7166010C */  jal        setPolyF3
     /* 50AF8 800602F8 0C030424 */   addiu     $a0, $zero, 0x30C
-    /* 50AFC 800602FC E416020C */  jal        func_80085B90
+    /* 50AFC 800602FC E416020C */  jal        puts
     /* 50B00 80060300 2120C003 */   addu      $a0, $fp, $zero
     /* 50B04 80060304 0E800B3C */  lui        $t3, %hi(D_800DFFA8)
     /* 50B08 80060308 A8FF6B25 */  addiu      $t3, $t3, %lo(D_800DFFA8)
@@ -242,7 +242,7 @@ glabel func_80060058
     /* 50BD8 800603D8 40180300 */  sll        $v1, $v1, 1
     /* 50BDC 800603DC 21186200 */  addu       $v1, $v1, $v0
     /* 50BE0 800603E0 00006694 */  lhu        $a2, 0x0($v1)
-    /* 50BE4 800603E4 EE0B010C */  jal        func_80042FB8
+    /* 50BE4 800603E4 EE0B010C */  jal        func_80042fb8
     /* 50BE8 800603E8 21288002 */   addu      $a1, $s4, $zero
     /* 50BEC 800603EC 0D80023C */  lui        $v0, %hi(D_800D42A0)
     /* 50BF0 800603F0 0000038E */  lw         $v1, 0x0($s0)
@@ -269,7 +269,7 @@ glabel func_80060058
     /* 50C3C 8006043C 40100200 */  sll        $v0, $v0, 1
     /* 50C40 80060440 21104300 */  addu       $v0, $v0, $v1
     /* 50C44 80060444 00004694 */  lhu        $a2, 0x0($v0)
-    /* 50C48 80060448 130B010C */  jal        func_80042C4C
+    /* 50C48 80060448 130B010C */  jal        func_80042c4c
     /* 50C4C 8006044C 02007326 */   addiu     $s3, $s3, 0x2
     /* 50C50 80060450 00000292 */  lbu        $v0, 0x0($s0)
     /* 50C54 80060454 00000000 */  nop

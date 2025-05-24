@@ -9,7 +9,7 @@ glabel func_80099CD8
     /* 8A4E4 80099CE4 00000000 */   nop
     /* 8A4E8 80099CE8 05004014 */  bnez       $v0, .L80099D00
     /* 8A4EC 80099CEC 00000000 */   nop
-    /* 8A4F0 80099CF0 7F69020C */  jal        FUN_8009a5fc
+    /* 8A4F0 80099CF0 7F69020C */  jal        func_8009a5fc
     /* 8A4F4 80099CF4 21200000 */   addu      $a0, $zero, $zero
     /* 8A4F8 80099CF8 38670208 */  j          .L80099CE0
     /* 8A4FC 80099CFC 00000000 */   nop

@@ -59,7 +59,7 @@ glabel func_8002BC40
   .L8002BD04:
     /* 1C504 8002BD04 04000686 */  lh         $a2, 0x4($s0)
     /* 1C508 8002BD08 06000786 */  lh         $a3, 0x6($s0)
-    /* 1C50C 8002BD0C 64AF000C */  jal        FUN_8002bd90
+    /* 1C50C 8002BD0C 64AF000C */  jal        func_8002bd90
     /* 1C510 8002BD10 21286002 */   addu      $a1, $s3, $zero
     /* 1C514 8002BD14 01000224 */  addiu      $v0, $zero, 0x1
     /* 1C518 8002BD18 0C0002A6 */  sh         $v0, 0xC($s0)

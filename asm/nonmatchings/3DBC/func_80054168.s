@@ -42,13 +42,13 @@ glabel func_80054168
     /* 449FC 800541FC 7C00A2AF */  sw         $v0, 0x7C($sp)
     /* 44A00 80054200 7800A2AF */  sw         $v0, 0x78($sp)
     /* 44A04 80054204 0E80023C */  lui        $v0, %hi(D_800DFDE0)
-    /* 44A08 80054208 400C020C */  jal        func_80083100
+    /* 44A08 80054208 400C020C */  jal        ScaleMatrixL
     /* 44A0C 8005420C E0FD5624 */   addiu     $s6, $v0, %lo(D_800DFDE0)
     /* 44A10 80054210 19000016 */  bnez       $s0, .L80054278
     /* 44A14 80054214 2120C002 */   addu      $a0, $s6, $zero
     /* 44A18 80054218 21206002 */  addu       $a0, $s3, $zero
     /* 44A1C 8005421C 6400A526 */  addiu      $a1, $s5, 0x64
-    /* 44A20 80054220 E80C020C */  jal        func_800833A0
+    /* 44A20 80054220 E80C020C */  jal        ApplyMatrixSV
     /* 44A24 80054224 7000A627 */   addiu     $a2, $sp, 0x70
     /* 44A28 80054228 7C00B226 */  addiu      $s2, $s5, 0x7C
     /* 44A2C 8005422C 00002396 */  lhu        $v1, 0x0($s1)
@@ -72,7 +72,7 @@ glabel func_80054168
     /* 44A74 80054274 2120C002 */  addu       $a0, $s6, $zero
   .L80054278:
     /* 44A78 80054278 7000A527 */  addiu      $a1, $sp, 0x70
-    /* 44A7C 8005427C D40C020C */  jal        func_80083350
+    /* 44A7C 8005427C D40C020C */  jal        ApplyMatrix
     /* 44A80 80054280 6400A627 */   addiu     $a2, $sp, 0x64
     /* 44A84 80054284 2E2B033C */  lui        $v1, (0x2B2E43DB >> 16)
     /* 44A88 80054288 DB436334 */  ori        $v1, $v1, (0x2B2E43DB & 0xFFFF)
@@ -113,27 +113,27 @@ glabel func_80054168
     /* 44B14 80054314 2C00A8AF */  sw         $t0, 0x2C($sp)
     /* 44B18 80054318 1000B027 */  addiu      $s0, $sp, 0x10
     /* 44B1C 8005431C 21200002 */  addu       $a0, $s0, $zero
-    /* 44B20 80054320 400C020C */  jal        func_80083100
+    /* 44B20 80054320 400C020C */  jal        ScaleMatrixL
     /* 44B24 80054324 2128E002 */   addu      $a1, $s7, $zero
     /* 44B28 80054328 2120C002 */  addu       $a0, $s6, $zero
     /* 44B2C 8005432C 21280002 */  addu       $a1, $s0, $zero
-    /* 44B30 80054330 FC0B020C */  jal        func_80082FF0
+    /* 44B30 80054330 FC0B020C */  jal        MulMatrix0
     /* 44B34 80054334 21302002 */   addu      $a2, $s1, $zero
     /* 44B38 80054338 D8500108 */  j          .L80054360
     /* 44B3C 8005433C 5000B027 */   addiu     $s0, $sp, 0x50
   .L80054340:
     /* 44B40 80054340 21206002 */  addu       $a0, $s3, $zero
     /* 44B44 80054344 21284002 */  addu       $a1, $s2, $zero
-    /* 44B48 80054348 FC0B020C */  jal        func_80082FF0
+    /* 44B48 80054348 FC0B020C */  jal        MulMatrix0
     /* 44B4C 8005434C 21302002 */   addu      $a2, $s1, $zero
     /* 44B50 80054350 2120C002 */  addu       $a0, $s6, $zero
-    /* 44B54 80054354 900C020C */  jal        func_80083240
+    /* 44B54 80054354 900C020C */  jal        MulMatrix2
     /* 44B58 80054358 21282002 */   addu      $a1, $s1, $zero
     /* 44B5C 8005435C 5000B027 */  addiu      $s0, $sp, 0x50
   .L80054360:
-    /* 44B60 80054360 000D020C */  jal        func_80083400
+    /* 44B60 80054360 000D020C */  jal        SetRotMatrix
     /* 44B64 80054364 21200002 */   addu      $a0, $s0, $zero
-    /* 44B68 80054368 0C0D020C */  jal        func_80083430
+    /* 44B68 80054368 0C0D020C */  jal        SetTransMatrix
     /* 44B6C 8005436C 21200002 */   addu      $a0, $s0, $zero
     /* 44B70 80054370 A800BF8F */  lw         $ra, 0xA8($sp)
     /* 44B74 80054374 A400B78F */  lw         $s7, 0xA4($sp)

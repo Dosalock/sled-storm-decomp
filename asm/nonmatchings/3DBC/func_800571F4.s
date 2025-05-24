@@ -11,12 +11,12 @@ glabel func_800571F4
     /* 47A0C 8005720C 2188C000 */  addu       $s1, $a2, $zero
     /* 47A10 80057210 1C00BFAF */  sw         $ra, 0x1C($sp)
     /* 47A14 80057214 0A000586 */  lh         $a1, 0xA($s0)
-    /* 47A18 80057218 BB63010C */  jal        FUN_80058eec
+    /* 47A18 80057218 BB63010C */  jal        func_80058eec
     /* 47A1C 8005721C 21202002 */   addu      $a0, $s1, $zero
     /* 47A20 80057220 35004014 */  bnez       $v0, .L800572F8
     /* 47A24 80057224 21100000 */   addu      $v0, $zero, $zero
     /* 47A28 80057228 21200002 */  addu       $a0, $s0, $zero
-    /* 47A2C 8005722C A363010C */  jal        FUN_80058e8c
+    /* 47A2C 8005722C A363010C */  jal        func_80058e8c
     /* 47A30 80057230 21280000 */   addu      $a1, $zero, $zero
     /* 47A34 80057234 21284000 */  addu       $a1, $v0, $zero
     /* 47A38 80057238 FFFF0224 */  addiu      $v0, $zero, -0x1

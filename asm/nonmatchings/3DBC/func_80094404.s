@@ -41,7 +41,7 @@ glabel func_80094404
     /* 84C80 80094480 6EAE1026 */  addiu      $s0, $s0, %lo(D_800EAE6E)
     /* 84C84 80094484 21200002 */  addu       $a0, $s0, $zero
     /* 84C88 80094488 0400258E */  lw         $a1, 0x4($s1)
-    /* 84C8C 8009448C EB4B020C */  jal        func_80092FAC
+    /* 84C8C 8009448C EB4B020C */  jal        strncpy
     /* 84C90 80094490 0A000624 */   addiu     $a2, $zero, 0xA
     /* 84C94 80094494 0A0000A2 */  sb         $zero, 0xA($s0)
     /* 84C98 80094498 0000228E */  lw         $v0, 0x0($s1)

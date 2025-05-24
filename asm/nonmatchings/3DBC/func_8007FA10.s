@@ -14,7 +14,7 @@ glabel func_8007FA10
     /* 70234 8007FA34 2180C000 */  addu       $s0, $a2, $zero
     /* 70238 8007FA38 1400B1AF */  sw         $s1, 0x14($sp)
     /* 7023C 8007FA3C 2000BFAF */  sw         $ra, 0x20($sp)
-    /* 70240 8007FA40 19FE010C */  jal        FUN_8007f864
+    /* 70240 8007FA40 19FE010C */  jal        func_8007f864
     /* 70244 8007FA44 2188E000 */   addu      $s1, $a3, $zero
     /* 70248 8007FA48 21286002 */  addu       $a1, $s3, $zero
     /* 7024C 8007FA4C FF003132 */  andi       $s1, $s1, 0xFF

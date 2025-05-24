@@ -24,7 +24,7 @@ glabel func_8001A13C
     /* A984 8001A184 7000C424 */  addiu      $a0, $a2, 0x70
     /* A988 8001A188 0C80013C */  lui        $at, %hi(D_800C15F0)
     /* A98C 8001A18C F01526AC */  sw         $a2, %lo(D_800C15F0)($at)
-    /* A990 8001A190 3AFF010C */  jal        FUN_8007fce8
+    /* A990 8001A190 3AFF010C */  jal        func_8007fce8
     /* A994 8001A194 D0070524 */   addiu     $a1, $zero, 0x7D0
     /* A998 8001A198 7803838F */  lw         $v1, %gp_rel(D_800BFC04)($gp)
     /* A99C 8001A19C 00000000 */  nop
@@ -47,21 +47,21 @@ glabel func_8001A13C
     /* A9DC 8001A1DC 06000524 */  addiu      $a1, $zero, 0x6
     /* A9E0 8001A1E0 780382AF */  sw         $v0, %gp_rel(D_800BFC04)($gp)
     /* A9E4 8001A1E4 23300600 */  negu       $a2, $a2
-    /* A9E8 8001A1E8 F010010C */  jal        FUN_800443c0
+    /* A9E8 8001A1E8 F010010C */  jal        func_800443c0
     /* A9EC 8001A1EC 23380700 */   negu      $a3, $a3
-    /* A9F0 8001A1F0 FFFD010C */  jal        FUN_8007f7fc
+    /* A9F0 8001A1F0 FFFD010C */  jal        func_8007f7fc
     /* A9F4 8001A1F4 21200000 */   addu      $a0, $zero, $zero
     /* A9F8 8001A1F8 0C80043C */  lui        $a0, %hi(D_800C15F0)
     /* A9FC 8001A1FC F015848C */  lw         $a0, %lo(D_800C15F0)($a0)
-    /* AA00 8001A200 0B00020C */  jal        FUN_8008002c
+    /* AA00 8001A200 0B00020C */  jal        func_8008002c
     /* AA04 8001A204 5C008424 */   addiu     $a0, $a0, 0x5C
     /* AA08 8001A208 0C80043C */  lui        $a0, %hi(D_800C15F0)
     /* AA0C 8001A20C F015848C */  lw         $a0, %lo(D_800C15F0)($a0)
-    /* AA10 8001A210 98FF010C */  jal        FUN_8007fe60
+    /* AA10 8001A210 98FF010C */  jal        func_8007fe60
     /* AA14 8001A214 00000000 */   nop
     /* AA18 8001A218 0C80043C */  lui        $a0, %hi(D_800C15F0)
     /* AA1C 8001A21C F015848C */  lw         $a0, %lo(D_800C15F0)($a0)
-    /* AA20 8001A220 7CFF010C */  jal        FUN_8007fdf0
+    /* AA20 8001A220 7CFF010C */  jal        func_8007fdf0
     /* AA24 8001A224 AC1F8424 */   addiu     $a0, $a0, 0x1FAC
   .L8001A228:
     /* AA28 8001A228 1400BF8F */  lw         $ra, 0x14($sp)

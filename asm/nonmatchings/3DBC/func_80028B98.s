@@ -4,7 +4,7 @@
 glabel func_80028B98
     /* 19398 80028B98 E8FFBD27 */  addiu      $sp, $sp, -0x18
     /* 1939C 80028B9C 1000BFAF */  sw         $ra, 0x10($sp)
-    /* 193A0 80028BA0 B136020C */  jal        FUN_8008dac4
+    /* 193A0 80028BA0 B136020C */  jal        func_8008dac4
     /* 193A4 80028BA4 00000000 */   nop
     /* 193A8 80028BA8 B80B828F */  lw         $v0, %gp_rel(D_800C0444)($gp)
     /* 193AC 80028BAC 00000000 */  nop
@@ -14,7 +14,7 @@ glabel func_80028B98
     /* 193BC 80028BBC D81D82AF */  sw         $v0, %gp_rel(D_800C1664)($gp)
     /* 193C0 80028BC0 01000224 */  addiu      $v0, $zero, 0x1
     /* 193C4 80028BC4 E01D82AF */  sw         $v0, %gp_rel(D_800C166C)($gp)
-    /* 193C8 80028BC8 C039020C */  jal        FUN_8008e700
+    /* 193C8 80028BC8 C039020C */  jal        func_8008e700
     /* 193CC 80028BCC 00000000 */   nop
     /* 193D0 80028BD0 C80B80AF */  sw         $zero, %gp_rel(D_800C0454)($gp)
     /* 193D4 80028BD4 FDA20008 */  j          .L80028BF4

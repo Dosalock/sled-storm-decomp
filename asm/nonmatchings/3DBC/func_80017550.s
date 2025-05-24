@@ -8,7 +8,7 @@ glabel func_80017550
     /* 7D5C 8001755C 1E000624 */  addiu      $a2, $zero, 0x1E
     /* 7D60 80017560 D8FF0724 */  addiu      $a3, $zero, -0x28
     /* 7D64 80017564 1800BFAF */  sw         $ra, 0x18($sp)
-    /* 7D68 80017568 C65E000C */  jal        func_80017B18
+    /* 7D68 80017568 C65E000C */  jal        func_80017b18
     /* 7D6C 8001756C 1000A2AF */   sw        $v0, 0x10($sp)
     /* 7D70 80017570 1800BF8F */  lw         $ra, 0x18($sp)
     /* 7D74 80017574 00000000 */  nop

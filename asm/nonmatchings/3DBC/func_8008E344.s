@@ -4,7 +4,7 @@
 glabel func_8008E344
     /* 7EB44 8008E344 E8FFBD27 */  addiu      $sp, $sp, -0x18
     /* 7EB48 8008E348 1000BFAF */  sw         $ra, 0x10($sp)
-    /* 7EB4C 8008E34C C039020C */  jal        FUN_8008e700
+    /* 7EB4C 8008E34C C039020C */  jal        func_8008e700
     /* 7EB50 8008E350 00000000 */   nop
     /* 7EB54 8008E354 1000BF8F */  lw         $ra, 0x10($sp)
     /* 7EB58 8008E358 00000000 */  nop

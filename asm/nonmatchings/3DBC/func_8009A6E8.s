@@ -18,7 +18,7 @@ glabel func_8009A6E8
     /* 8AF18 8009A718 21102002 */   addu      $v0, $s1, $zero
     /* 8AF1C 8009A71C 05002016 */  bnez       $s1, .L8009A734
     /* 8AF20 8009A720 00000000 */   nop
-    /* 8AF24 8009A724 7F69020C */  jal        FUN_8009a5fc
+    /* 8AF24 8009A724 7F69020C */  jal        func_8009a5fc
     /* 8AF28 8009A728 21200000 */   addu      $a0, $zero, $zero
     /* 8AF2C 8009A72C C2690208 */  j          .L8009A708
     /* 8AF30 8009A730 21884000 */   addu      $s1, $v0, $zero

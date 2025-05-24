@@ -19,7 +19,7 @@ glabel func_8003ADF8
     /* 2B630 8003AE30 0800A38C */  lw         $v1, 0x8($a1)
     /* 2B634 8003AE34 1000A427 */  addiu      $a0, $sp, 0x10
     /* 2B638 8003AE38 23104300 */  subu       $v0, $v0, $v1
-    /* 2B63C 8003AE3C 743B020C */  jal        FUN_8008edd0
+    /* 2B63C 8003AE3C 743B020C */  jal        func_8008edd0
     /* 2B640 8003AE40 1800A2AF */   sw        $v0, 0x18($sp)
     /* 2B644 8003AE44 02110200 */  srl        $v0, $v0, 4
     /* 2B648 8003AE48 000002AE */  sw         $v0, 0x0($s0)

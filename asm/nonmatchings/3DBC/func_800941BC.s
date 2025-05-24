@@ -12,9 +12,9 @@ glabel func_800941BC
     /* 849D8 800941D8 21804000 */  addu       $s0, $v0, $zero
     /* 849DC 800941DC 07000012 */  beqz       $s0, .L800941FC
     /* 849E0 800941E0 21102002 */   addu      $v0, $s1, $zero
-    /* 849E4 800941E4 556B020C */  jal        FUN_8009ad54
+    /* 849E4 800941E4 556B020C */  jal        func_8009ad54
     /* 849E8 800941E8 21200002 */   addu      $a0, $s0, $zero
-    /* 849EC 800941EC 906B020C */  jal        FUN_8009ae40
+    /* 849EC 800941EC 906B020C */  jal        func_8009ae40
     /* 849F0 800941F0 21200002 */   addu      $a0, $s0, $zero
     /* 849F4 800941F4 21884000 */  addu       $s1, $v0, $zero
     /* 849F8 800941F8 21102002 */  addu       $v0, $s1, $zero

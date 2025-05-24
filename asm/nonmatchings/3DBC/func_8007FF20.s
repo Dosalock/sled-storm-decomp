@@ -27,7 +27,7 @@ glabel func_8007FF20
   .L8007FF78:
     /* 70778 8007FF78 1C003026 */  addiu      $s0, $s1, 0x1C
     /* 7077C 8007FF7C 21200002 */  addu       $a0, $s0, $zero
-    /* 70780 8007FF80 1002020C */  jal        FUN_80080840
+    /* 70780 8007FF80 1002020C */  jal        func_80080840
     /* 70784 8007FF84 21282002 */   addu      $a1, $s1, $zero
     /* 70788 8007FF88 FF00043C */  lui        $a0, (0xFFFFFF >> 16)
     /* 7078C 8007FF8C FFFF8434 */  ori        $a0, $a0, (0xFFFFFF & 0xFFFF)

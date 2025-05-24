@@ -14,7 +14,7 @@ glabel func_8009D89C
     /* 8E0C0 8009D8C0 00000000 */  nop
     /* 8E0C4 8009D8C4 01004224 */  addiu      $v0, $v0, 0x1
     /* 8E0C8 8009D8C8 900002AE */  sw         $v0, 0x90($s0)
-    /* 8E0CC 8009D8CC FC82020C */  jal        FUN_800a0bf0
+    /* 8E0CC 8009D8CC FC82020C */  jal        func_800a0bf0
     /* 8E0D0 8009D8D0 21880000 */   addu      $s1, $zero, $zero
     /* 8E0D4 8009D8D4 8C000282 */  lb         $v0, 0x8C($s0)
     /* 8E0D8 8009D8D8 00000000 */  nop
@@ -66,10 +66,10 @@ glabel func_8009D89C
     /* 8E184 8009D984 3B0000A2 */  sb         $zero, 0x3B($s0)
   .L8009D988:
     /* 8E188 8009D988 21202002 */  addu       $a0, $s1, $zero
-    /* 8E18C 8009D98C 5879020C */  jal        FUN_8009e560
+    /* 8E18C 8009D98C 5879020C */  jal        func_8009e560
     /* 8E190 8009D990 5A0000A6 */   sh        $zero, 0x5A($s0)
     /* 8E194 8009D994 5E000596 */  lhu        $a1, 0x5E($s0)
-    /* 8E198 8009D998 2484020C */  jal        FUN_800a1090
+    /* 8E198 8009D998 2484020C */  jal        func_800a1090
     /* 8E19C 8009D99C 21202002 */   addu      $a0, $s1, $zero
   .L8009D9A0:
     /* 8E1A0 8009D9A0 4C00028E */  lw         $v0, 0x4C($s0)
@@ -139,7 +139,7 @@ glabel func_8009D89C
     /* 8E288 8009DA88 C0180400 */   sll       $v1, $a0, 3
   .L8009DA8C:
     /* 8E28C 8009DA8C 0000048E */  lw         $a0, 0x0($s0)
-    /* 8E290 8009DA90 CD74020C */  jal        FUN_8009d334
+    /* 8E290 8009DA90 CD74020C */  jal        func_8009d334
     /* 8E294 8009DA94 60005226 */   addiu     $s2, $s2, 0x60
     /* 8E298 8009DA98 D3760208 */  j          .L8009DB4C
     /* 8E29C 8009DA9C 00000000 */   nop
@@ -181,14 +181,14 @@ glabel func_8009D89C
   .L8009DB1C:
     /* 8E31C 8009DB1C 0A00A010 */  beqz       $a1, .L8009DB48
     /* 8E320 8009DB20 280002AE */   sw        $v0, 0x28($s0)
-    /* 8E324 8009DB24 EF78020C */  jal        FUN_8009e3bc
+    /* 8E324 8009DB24 EF78020C */  jal        func_8009e3bc
     /* 8E328 8009DB28 21202002 */   addu      $a0, $s1, $zero
     /* 8E32C 8009DB2C 0000028E */  lw         $v0, 0x0($s0)
     /* 8E330 8009DB30 00000000 */  nop
     /* 8E334 8009DB34 04004004 */  bltz       $v0, .L8009DB48
     /* 8E338 8009DB38 00000000 */   nop
     /* 8E33C 8009DB3C 2D000582 */  lb         $a1, 0x2D($s0)
-    /* 8E340 8009DB40 7D84020C */  jal        FUN_800a11f4
+    /* 8E340 8009DB40 7D84020C */  jal        func_800a11f4
     /* 8E344 8009DB44 21202002 */   addu      $a0, $s1, $zero
   .L8009DB48:
     /* 8E348 8009DB48 60005226 */  addiu      $s2, $s2, 0x60

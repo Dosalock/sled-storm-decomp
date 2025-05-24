@@ -7,10 +7,10 @@ glabel func_80099278
     /* 89A80 80099280 21808000 */  addu       $s0, $a0, $zero
     /* 89A84 80099284 1400B1AF */  sw         $s1, 0x14($sp)
     /* 89A88 80099288 1800BFAF */  sw         $ra, 0x18($sp)
-    /* 89A8C 8009928C 7F64020C */  jal        func_800991FC
+    /* 89A8C 8009928C 7F64020C */  jal        func_800991fc
     /* 89A90 80099290 2188A000 */   addu      $s1, $a1, $zero
     /* 89A94 80099294 21200002 */  addu       $a0, $s0, $zero
-    /* 89A98 80099298 AAFE010C */  jal        func_8007FAA8
+    /* 89A98 80099298 AAFE010C */  jal        func_8007faa8
     /* 89A9C 8009929C 21282002 */   addu      $a1, $s1, $zero
     /* 89AA0 800992A0 1800BF8F */  lw         $ra, 0x18($sp)
     /* 89AA4 800992A4 1400B18F */  lw         $s1, 0x14($sp)

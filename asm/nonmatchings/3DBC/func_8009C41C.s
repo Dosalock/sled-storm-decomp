@@ -8,7 +8,7 @@ glabel func_8009C41C
     /* 8CC28 8009C428 21808000 */  addu       $s0, $a0, $zero
     /* 8CC2C 8009C42C 03004014 */  bnez       $v0, .L8009C43C
     /* 8CC30 8009C430 1400BFAF */   sw        $ra, 0x14($sp)
-    /* 8CC34 8009C434 7F70020C */  jal        FUN_8009c1fc
+    /* 8CC34 8009C434 7F70020C */  jal        func_8009c1fc
     /* 8CC38 8009C438 00000000 */   nop
   .L8009C43C:
     /* 8CC3C 8009C43C 0C80023C */  lui        $v0, %hi(D_800BF250)

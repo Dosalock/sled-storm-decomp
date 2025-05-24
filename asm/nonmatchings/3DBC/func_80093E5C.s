@@ -31,13 +31,13 @@ glabel func_80093E5C
     /* 846C0 80093EC0 3800A2AF */   sw        $v0, 0x38($sp)
     /* 846C4 80093EC4 21204000 */  addu       $a0, $v0, $zero
     /* 846C8 80093EC8 0980053C */  lui        $a1, %hi(func_80093D40)
-    /* 846CC 80093ECC 756A020C */  jal        FUN_8009a9d4
+    /* 846CC 80093ECC 756A020C */  jal        func_8009a9d4
     /* 846D0 80093ED0 403DA524 */   addiu     $a1, $a1, %lo(func_80093D40)
     /* 846D4 80093ED4 BA4F0208 */  j          .L80093EE8
     /* 846D8 80093ED8 00000000 */   nop
   .L80093EDC:
     /* 846DC 80093EDC 3800A48F */  lw         $a0, 0x38($sp)
-    /* 846E0 80093EE0 556B020C */  jal        FUN_8009ad54
+    /* 846E0 80093EE0 556B020C */  jal        func_8009ad54
     /* 846E4 80093EE4 00000000 */   nop
   .L80093EE8:
     /* 846E8 80093EE8 2400A28F */  lw         $v0, 0x24($sp)

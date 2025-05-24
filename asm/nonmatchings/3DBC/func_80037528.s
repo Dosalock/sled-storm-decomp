@@ -54,7 +54,7 @@ glabel func_80037528
     /* 27DE4 800375E4 21282002 */  addu       $a1, $s1, $zero
     /* 27DE8 800375E8 1000A6AF */  sw         $a2, 0x10($sp)
     /* 27DEC 800375EC 1400A7AF */  sw         $a3, 0x14($sp)
-    /* 27DF0 800375F0 B1DE000C */  jal        func_80037AC4
+    /* 27DF0 800375F0 B1DE000C */  jal        func_80037ac4
     /* 27DF4 800375F4 1800A8AF */   sw        $t0, 0x18($sp)
     /* 27DF8 800375F8 21184000 */  addu       $v1, $v0, $zero
     /* 27DFC 800375FC 21105702 */  addu       $v0, $s2, $s7

@@ -11,12 +11,12 @@ glabel func_80081594
     /* 71DAC 800815AC 2188C000 */  addu       $s1, $a2, $zero
     /* 71DB0 800815B0 1800B2AF */  sw         $s2, 0x18($sp)
     /* 71DB4 800815B4 2000BFAF */  sw         $ra, 0x20($sp)
-    /* 71DB8 800815B8 4C07020C */  jal        func_80081D30
+    /* 71DB8 800815B8 4C07020C */  jal        func_80081d30
     /* 71DBC 800815BC 2190E000 */   addu      $s2, $a3, $zero
     /* 71DC0 800815C0 78050208 */  j          .L800815E0
     /* 71DC4 800815C4 00000000 */   nop
   .L800815C8:
-    /* 71DC8 800815C8 5907020C */  jal        func_80081D64
+    /* 71DC8 800815C8 5907020C */  jal        func_80081d64
     /* 71DCC 800815CC 00000000 */   nop
     /* 71DD0 800815D0 95004014 */  bnez       $v0, .L80081828
     /* 71DD4 800815D4 FFFF0224 */   addiu     $v0, $zero, -0x1
@@ -31,7 +31,7 @@ glabel func_80081594
     /* 71DF4 800815F4 3F004230 */  andi       $v0, $v0, 0x3F
     /* 71DF8 800815F8 F3FF4310 */  beq        $v0, $v1, .L800815C8
     /* 71DFC 800815FC 00000000 */   nop
-    /* 71E00 80081600 17F8010C */  jal        func_8007E05C
+    /* 71E00 80081600 17F8010C */  jal        SetIntrMask
     /* 71E04 80081604 21200000 */   addu      $a0, $zero, $zero
     /* 71E08 80081608 0A80043C */  lui        $a0, %hi(D_800A7B04)
     /* 71E0C 8008160C 047B8424 */  addiu      $a0, $a0, %lo(D_800A7B04)
@@ -75,14 +75,14 @@ glabel func_80081594
     /* 71E9C 8008169C 21284002 */   addu      $a1, $s2, $zero
     /* 71EA0 800816A0 0A80043C */  lui        $a0, %hi(D_800A7C34)
     /* 71EA4 800816A4 347C848C */  lw         $a0, %lo(D_800A7C34)($a0)
-    /* 71EA8 800816A8 17F8010C */  jal        func_8007E05C
+    /* 71EA8 800816A8 17F8010C */  jal        SetIntrMask
     /* 71EAC 800816AC 00000000 */   nop
     /* 71EB0 800816B0 0A060208 */  j          .L80081828
     /* 71EB4 800816B4 21100000 */   addu      $v0, $zero, $zero
   .L800816B8:
     /* 71EB8 800816B8 0880053C */  lui        $a1, %hi(func_80081844)
     /* 71EBC 800816BC 4418A524 */  addiu      $a1, $a1, %lo(func_80081844)
-    /* 71EC0 800816C0 D0F7010C */  jal        func_8007DF40
+    /* 71EC0 800816C0 D0F7010C */  jal        DMACallback
     /* 71EC4 800816C4 02000424 */   addiu     $a0, $zero, 0x2
     /* 71EC8 800816C8 2A002012 */  beqz       $s1, .L80081774
     /* 71ECC 800816CC 21300000 */   addu      $a2, $zero, $zero
@@ -166,7 +166,7 @@ glabel func_80081594
     /* 71FF0 800817F0 01004224 */  addiu      $v0, $v0, 0x1
     /* 71FF4 800817F4 3F004230 */  andi       $v0, $v0, 0x3F
     /* 71FF8 800817F8 0A80013C */  lui        $at, %hi(D_800A7C2C)
-    /* 71FFC 800817FC 17F8010C */  jal        func_8007E05C
+    /* 71FFC 800817FC 17F8010C */  jal        SetIntrMask
     /* 72000 80081800 2C7C22AC */   sw        $v0, %lo(D_800A7C2C)($at)
     /* 72004 80081804 1106020C */  jal        func_80081844
     /* 72008 80081808 00000000 */   nop

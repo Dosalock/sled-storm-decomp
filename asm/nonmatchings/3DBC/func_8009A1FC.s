@@ -11,7 +11,7 @@ glabel func_8009A1FC
     /* 8AA14 8009A214 21280000 */  addu       $a1, $zero, $zero
     /* 8AA18 8009A218 1800A727 */  addiu      $a3, $sp, 0x18
     /* 8AA1C 8009A21C 2400BFAF */  sw         $ra, 0x24($sp)
-    /* 8AA20 8009A220 6768020C */  jal        FUN_8009a19c
+    /* 8AA20 8009A220 6768020C */  jal        func_8009a19c
     /* 8AA24 8009A224 1000A2AF */   sw        $v0, 0x10($sp)
     /* 8AA28 8009A228 04004010 */  beqz       $v0, .L8009A23C
     /* 8AA2C 8009A22C 21100000 */   addu      $v0, $zero, $zero

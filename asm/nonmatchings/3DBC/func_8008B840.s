@@ -14,7 +14,7 @@ glabel func_8008B840
     /* 7C064 8008B864 FEFF0524 */  addiu      $a1, $zero, -0x2
     /* 7C068 8008B868 0C80013C */  lui        $at, %hi(D_800BE6FC)
     /* 7C06C 8008B86C FCE622AC */  sw         $v0, %lo(D_800BE6FC)($at)
-    /* 7C070 8008B870 B529020C */  jal        FUN_8008a6d4
+    /* 7C070 8008B870 B529020C */  jal        func_8008a6d4
     /* 7C074 8008B874 000060A0 */   sb        $zero, 0x0($v1)
     /* 7C078 8008B878 1400BF8F */  lw         $ra, 0x14($sp)
     /* 7C07C 8008B87C 1000B08F */  lw         $s0, 0x10($sp)

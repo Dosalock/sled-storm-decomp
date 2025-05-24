@@ -27,7 +27,7 @@ glabel func_80013610
     /* 3E68 80013668 A8FFB426 */  addiu      $s4, $s5, %lo(D_800DFFA8)
     /* 3E6C 8001366C 10001126 */  addiu      $s1, $s0, 0x10
   .L80013670:
-    /* 3E70 80013670 AC38020C */  jal        func_8008E2B0
+    /* 3E70 80013670 AC38020C */  jal        func_8008e2b0
     /* 3E74 80013674 21202002 */   addu      $a0, $s1, $zero
     /* 3E78 80013678 02000396 */  lhu        $v1, 0x2($s0)
     /* 3E7C 8001367C 00000000 */  nop
@@ -86,15 +86,15 @@ glabel func_80013610
     /* 3F48 80013748 1C0007A1 */  sb         $a3, 0x1C($t0)
     /* 3F4C 8001374C 21208002 */  addu       $a0, $s4, $zero
     /* 3F50 80013750 0C80053C */  lui        $a1, %hi(D_800BF8BC)
-    /* 3F54 80013754 9C11020C */  jal        func_80084670
+    /* 3F54 80013754 9C11020C */  jal        strcat
     /* 3F58 80013758 BCF8A524 */   addiu     $a1, $a1, %lo(D_800BF8BC)
     /* 3F5C 8001375C 21208002 */  addu       $a0, $s4, $zero
     /* 3F60 80013760 0C80053C */  lui        $a1, %hi(D_800BF8C0)
-    /* 3F64 80013764 9C11020C */  jal        func_80084670
+    /* 3F64 80013764 9C11020C */  jal        strcat
     /* 3F68 80013768 C0F8A524 */   addiu     $a1, $a1, %lo(D_800BF8C0)
-    /* 3F6C 8001376C 7166010C */  jal        func_800599C4
+    /* 3F6C 8001376C 7166010C */  jal        setPolyF3
     /* 3F70 80013770 F0000424 */   addiu     $a0, $zero, 0xF0
-    /* 3F74 80013774 E416020C */  jal        func_80085B90
+    /* 3F74 80013774 E416020C */  jal        puts
     /* 3F78 80013778 21208002 */   addu      $a0, $s4, $zero
     /* 3F7C 8001377C 0E80063C */  lui        $a2, %hi(D_800DFFA8)
     /* 3F80 80013780 A8FFC624 */  addiu      $a2, $a2, %lo(D_800DFFA8)
@@ -118,7 +118,7 @@ glabel func_80013610
   .L800137BC:
     /* 3FBC 800137BC 0000248E */  lw         $a0, 0x0($s1)
     /* 3FC0 800137C0 04003126 */  addiu      $s1, $s1, 0x4
-    /* 3FC4 800137C4 C039020C */  jal        func_8008E700
+    /* 3FC4 800137C4 C039020C */  jal        func_8008e700
     /* 3FC8 800137C8 01001026 */   addiu     $s0, $s0, 0x1
     /* 3FCC 800137CC 2A101202 */  slt        $v0, $s0, $s2
     /* 3FD0 800137D0 FAFF4014 */  bnez       $v0, .L800137BC

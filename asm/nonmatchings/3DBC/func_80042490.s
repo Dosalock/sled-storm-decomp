@@ -35,15 +35,15 @@ glabel func_80042490
     /* 32D08 80042508 A8FF1026 */  addiu      $s0, $s0, %lo(D_800DFFA8)
     /* 32D0C 8004250C 21200002 */  addu       $a0, $s0, $zero
     /* 32D10 80042510 0C80053C */  lui        $a1, %hi(D_800C0620)
-    /* 32D14 80042514 9C11020C */  jal        func_80084670
+    /* 32D14 80042514 9C11020C */  jal        strcat
     /* 32D18 80042518 2006A524 */   addiu     $a1, $a1, %lo(D_800C0620)
     /* 32D1C 8004251C 21200002 */  addu       $a0, $s0, $zero
     /* 32D20 80042520 0180053C */  lui        $a1, %hi(D_800114DC)
-    /* 32D24 80042524 9C11020C */  jal        func_80084670
+    /* 32D24 80042524 9C11020C */  jal        strcat
     /* 32D28 80042528 DC14A524 */   addiu     $a1, $a1, %lo(D_800114DC)
-    /* 32D2C 8004252C 7166010C */  jal        func_800599C4
+    /* 32D2C 8004252C 7166010C */  jal        setPolyF3
     /* 32D30 80042530 CB000424 */   addiu     $a0, $zero, 0xCB
-    /* 32D34 80042534 E416020C */  jal        func_80085B90
+    /* 32D34 80042534 E416020C */  jal        puts
     /* 32D38 80042538 21200002 */   addu      $a0, $s0, $zero
     /* 32D3C 8004253C 21200002 */  addu       $a0, $s0, $zero
     /* 32D40 80042540 8D990100 */  break      1, 614
@@ -80,15 +80,15 @@ glabel func_80042490
     /* 32DB8 800425B8 A8FF1026 */  addiu      $s0, $s0, %lo(D_800DFFA8)
     /* 32DBC 800425BC 21200002 */  addu       $a0, $s0, $zero
     /* 32DC0 800425C0 0C80053C */  lui        $a1, %hi(D_800C0620)
-    /* 32DC4 800425C4 9C11020C */  jal        func_80084670
+    /* 32DC4 800425C4 9C11020C */  jal        strcat
     /* 32DC8 800425C8 2006A524 */   addiu     $a1, $a1, %lo(D_800C0620)
     /* 32DCC 800425CC 21200002 */  addu       $a0, $s0, $zero
     /* 32DD0 800425D0 0180053C */  lui        $a1, %hi(D_800114DC)
-    /* 32DD4 800425D4 9C11020C */  jal        func_80084670
+    /* 32DD4 800425D4 9C11020C */  jal        strcat
     /* 32DD8 800425D8 DC14A524 */   addiu     $a1, $a1, %lo(D_800114DC)
-    /* 32DDC 800425DC 7166010C */  jal        func_800599C4
+    /* 32DDC 800425DC 7166010C */  jal        setPolyF3
     /* 32DE0 800425E0 CC000424 */   addiu     $a0, $zero, 0xCC
-    /* 32DE4 800425E4 E416020C */  jal        func_80085B90
+    /* 32DE4 800425E4 E416020C */  jal        puts
     /* 32DE8 800425E8 21200002 */   addu      $a0, $s0, $zero
     /* 32DEC 800425EC 21200002 */  addu       $a0, $s0, $zero
     /* 32DF0 800425F0 8D990100 */  break      1, 614
@@ -117,15 +117,15 @@ glabel func_80042490
     /* 32E48 80042648 A8FF1026 */  addiu      $s0, $s0, %lo(D_800DFFA8)
     /* 32E4C 8004264C 21200002 */  addu       $a0, $s0, $zero
     /* 32E50 80042650 0C80053C */  lui        $a1, %hi(D_800C0620)
-    /* 32E54 80042654 9C11020C */  jal        func_80084670
+    /* 32E54 80042654 9C11020C */  jal        strcat
     /* 32E58 80042658 2006A524 */   addiu     $a1, $a1, %lo(D_800C0620)
     /* 32E5C 8004265C 21200002 */  addu       $a0, $s0, $zero
     /* 32E60 80042660 0180053C */  lui        $a1, %hi(D_800114DC)
-    /* 32E64 80042664 9C11020C */  jal        func_80084670
+    /* 32E64 80042664 9C11020C */  jal        strcat
     /* 32E68 80042668 DC14A524 */   addiu     $a1, $a1, %lo(D_800114DC)
-    /* 32E6C 8004266C 7166010C */  jal        func_800599C4
+    /* 32E6C 8004266C 7166010C */  jal        setPolyF3
     /* 32E70 80042670 CD000424 */   addiu     $a0, $zero, 0xCD
-    /* 32E74 80042674 E416020C */  jal        func_80085B90
+    /* 32E74 80042674 E416020C */  jal        puts
     /* 32E78 80042678 21200002 */   addu      $a0, $s0, $zero
     /* 32E7C 8004267C 21200002 */  addu       $a0, $s0, $zero
     /* 32E80 80042680 8D990100 */  break      1, 614

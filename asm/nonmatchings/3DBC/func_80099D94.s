@@ -29,7 +29,7 @@ glabel func_80099D94
     /* 8A5F0 80099DF0 00000000 */  nop
     /* 8A5F4 80099DF4 03004010 */  beqz       $v0, .L80099E04
     /* 8A5F8 80099DF8 00000000 */   nop
-    /* 8A5FC 80099DFC 98FF010C */  jal        FUN_8007fe60
+    /* 8A5FC 80099DFC 98FF010C */  jal        func_8007fe60
     /* 8A600 80099E00 38008424 */   addiu     $a0, $a0, 0x38
   .L80099E04:
     /* 8A604 80099E04 1000BF8F */  lw         $ra, 0x10($sp)

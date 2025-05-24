@@ -42,7 +42,7 @@ glabel func_8003AC08
     /* 2B49C 8003AC9C 18005202 */  mult       $s2, $s2
     /* 2B4A0 8003ACA0 21206900 */  addu       $a0, $v1, $t1
     /* 2B4A4 8003ACA4 12100000 */  mflo       $v0
-    /* 2B4A8 8003ACA8 0C3C020C */  jal        FUN_8008f030
+    /* 2B4A8 8003ACA8 0C3C020C */  jal        func_8008f030
     /* 2B4AC 8003ACAC 21208200 */   addu      $a0, $a0, $v0
     /* 2B4B0 8003ACB0 18007002 */  mult       $s3, $s0
     /* 2B4B4 8003ACB4 12180000 */  mflo       $v1
@@ -83,7 +83,7 @@ glabel func_8003AC08
     /* 2B534 8003AD34 1800B502 */  mult       $s5, $s5
     /* 2B538 8003AD38 21206900 */  addu       $a0, $v1, $t1
     /* 2B53C 8003AD3C 12100000 */  mflo       $v0
-    /* 2B540 8003AD40 0C3C020C */  jal        FUN_8008f030
+    /* 2B540 8003AD40 0C3C020C */  jal        func_8008f030
     /* 2B544 8003AD44 21208200 */   addu      $a0, $a0, $v0
     /* 2B548 8003AD48 21184000 */  addu       $v1, $v0, $zero
     /* 2B54C 8003AD4C 80180300 */  sll        $v1, $v1, 2

@@ -16,7 +16,7 @@ glabel func_80094D78
     /* 855A4 80094DA4 21202002 */  addu       $a0, $s1, $zero
     /* 855A8 80094DA8 21280000 */  addu       $a1, $zero, $zero
     /* 855AC 80094DAC 2400BFAF */  sw         $ra, 0x24($sp)
-    /* 855B0 80094DB0 D938020C */  jal        FUN_8008e364
+    /* 855B0 80094DB0 D938020C */  jal        func_8008e364
     /* 855B4 80094DB4 3C020624 */   addiu     $a2, $zero, 0x23C
     /* 855B8 80094DB8 04000016 */  bnez       $s0, .L80094DCC
     /* 855BC 80094DBC 04002426 */   addiu     $a0, $s1, 0x4

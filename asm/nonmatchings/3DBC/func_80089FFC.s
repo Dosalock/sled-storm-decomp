@@ -64,7 +64,7 @@ glabel func_80089FFC
     /* 7A8DC 8008A0DC C0E620AC */  sw         $zero, %lo(D_800BE6C0)($at)
     /* 7A8E0 8008A0E0 0C80013C */  lui        $at, %hi(D_800BE6BC)
     /* 7A8E4 8008A0E4 BCE623AC */  sw         $v1, %lo(D_800BE6BC)($at)
-    /* 7A8E8 8008A0E8 AC28020C */  jal        FUN_8008a2b0
+    /* 7A8E8 8008A0E8 AC28020C */  jal        func_8008a2b0
     /* 7A8EC 8008A0EC 21204400 */   addu      $a0, $v0, $a0
     /* 7A8F0 8008A0F0 06004014 */  bnez       $v0, .L8008A10C
     /* 7A8F4 8008A0F4 00000000 */   nop
@@ -89,7 +89,7 @@ glabel func_80089FFC
     /* 7A938 8008A138 0C80023C */  lui        $v0, %hi(D_800BE6B0)
     /* 7A93C 8008A13C B0E6428C */  lw         $v0, %lo(D_800BE6B0)($v0)
     /* 7A940 8008A140 00210400 */  sll        $a0, $a0, 4
-    /* 7A944 8008A144 7929020C */  jal        FUN_8008a5e4
+    /* 7A944 8008A144 7929020C */  jal        func_8008a5e4
     /* 7A948 8008A148 21204400 */   addu      $a0, $v0, $a0
     /* 7A94C 8008A14C 0C80033C */  lui        $v1, %hi(D_800BE6BC)
     /* 7A950 8008A150 BCE6638C */  lw         $v1, %lo(D_800BE6BC)($v1)

@@ -8,7 +8,7 @@ glabel func_8009518C
     /* 85998 80095198 3800BFAF */  sw         $ra, 0x38($sp)
     /* 8599C 8009519C 3400B3AF */  sw         $s3, 0x34($sp)
     /* 859A0 800951A0 3000B2AF */  sw         $s2, 0x30($sp)
-    /* 859A4 800951A4 B154020C */  jal        FUN_800952c4
+    /* 859A4 800951A4 B154020C */  jal        func_800952c4
     /* 859A8 800951A8 2C00B1AF */   sw        $s1, 0x2C($sp)
     /* 859AC 800951AC 1000A427 */  addiu      $a0, $sp, 0x10
     /* 859B0 800951B0 21280000 */  addu       $a1, $zero, $zero

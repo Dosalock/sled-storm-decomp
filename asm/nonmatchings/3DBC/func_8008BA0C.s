@@ -38,7 +38,7 @@ glabel func_8008BA0C
     /* 7C288 8008BA88 09F84000 */  jalr       $v0
     /* 7C28C 8008BA8C 21200002 */   addu      $a0, $s0, $zero
     /* 7C290 8008BA90 21200002 */  addu       $a0, $s0, $zero
-    /* 7C294 8008BA94 392A020C */  jal        FUN_8008a8e4
+    /* 7C294 8008BA94 392A020C */  jal        func_8008a8e4
     /* 7C298 8008BA98 FF004530 */   andi      $a1, $v0, 0xFF
     /* 7C29C 8008BA9C 21184000 */  addu       $v1, $v0, $zero
     /* 7C2A0 8008BAA0 5A000224 */  addiu      $v0, $zero, 0x5A

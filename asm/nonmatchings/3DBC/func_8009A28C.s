@@ -15,14 +15,14 @@ glabel func_8009A28C
     /* 8AAB4 8009A2B4 1000B0AF */  sw         $s0, 0x10($sp)
   .L8009A2B8:
     /* 8AAB8 8009A2B8 21202002 */  addu       $a0, $s1, $zero
-    /* 8AABC 8009A2BC BB4B020C */  jal        FUN_80092eec
+    /* 8AABC 8009A2BC BB4B020C */  jal        func_80092eec
     /* 8AAC0 8009A2C0 2C000524 */   addiu     $a1, $zero, 0x2C
     /* 8AAC4 8009A2C4 21804000 */  addu       $s0, $v0, $zero
     /* 8AAC8 8009A2C8 02000012 */  beqz       $s0, .L8009A2D4
     /* 8AACC 8009A2CC 21206002 */   addu      $a0, $s3, $zero
     /* 8AAD0 8009A2D0 000000A2 */  sb         $zero, 0x0($s0)
   .L8009A2D4:
-    /* 8AAD4 8009A2D4 9368020C */  jal        FUN_8009a24c
+    /* 8AAD4 8009A2D4 9368020C */  jal        func_8009a24c
     /* 8AAD8 8009A2D8 21282002 */   addu      $a1, $s1, $zero
     /* 8AADC 8009A2DC 000042AE */  sw         $v0, 0x0($s2)
     /* 8AAE0 8009A2E0 05000012 */  beqz       $s0, .L8009A2F8

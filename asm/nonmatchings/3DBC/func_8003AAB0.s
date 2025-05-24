@@ -17,10 +17,10 @@ glabel func_8003AAB0
     /* 2B2E0 8003AAE0 2188A000 */  addu       $s1, $a1, $zero
     /* 2B2E4 8003AAE4 1400A2A7 */  sh         $v0, 0x14($sp)
     /* 2B2E8 8003AAE8 D803E48C */  lw         $a0, 0x3D8($a3)
-    /* 2B2EC 8003AAEC D565010C */  jal        FUN_80059754
+    /* 2B2EC 8003AAEC D565010C */  jal        func_80059754
     /* 2B2F0 8003AAF0 2190C000 */   addu      $s2, $a2, $zero
     /* 2B2F4 8003AAF4 21804000 */  addu       $s0, $v0, $zero
-    /* 2B2F8 8003AAF8 694E010C */  jal        FUN_800539a4
+    /* 2B2F8 8003AAF8 694E010C */  jal        func_800539a4
     /* 2B2FC 8003AAFC 21200002 */   addu      $a0, $s0, $zero
     /* 2B300 8003AB00 0700033C */  lui        $v1, (0x70008 >> 16)
     /* 2B304 8003AB04 0C01028E */  lw         $v0, 0x10C($s0)

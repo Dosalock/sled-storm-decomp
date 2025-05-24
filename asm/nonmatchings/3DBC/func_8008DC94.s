@@ -13,7 +13,7 @@ glabel func_8008DC94
     /* 7E4B4 8008DCB4 1000BFAF */  sw         $ra, 0x10($sp)
     /* 7E4B8 8008DCB8 0C80013C */  lui        $at, %hi(D_800C1364)
     /* 7E4BC 8008DCBC 641324AC */  sw         $a0, %lo(D_800C1364)($at)
-    /* 7E4C0 8008DCC0 0037020C */  jal        FUN_8008dc00
+    /* 7E4C0 8008DCC0 0037020C */  jal        func_8008dc00
     /* 7E4C4 8008DCC4 2328A400 */   subu      $a1, $a1, $a0
     /* 7E4C8 8008DCC8 1000BF8F */  lw         $ra, 0x10($sp)
     /* 7E4CC 8008DCCC 00000000 */  nop

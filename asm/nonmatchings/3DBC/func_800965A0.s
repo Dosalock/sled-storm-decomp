@@ -76,7 +76,7 @@ glabel func_800965A0
   .L800966A4:
     /* 86EA4 800966A4 21200000 */  addu       $a0, $zero, $zero
   .L800966A8:
-    /* 86EA8 800966A8 8C5D020C */  jal        FUN_80097630
+    /* 86EA8 800966A8 8C5D020C */  jal        func_80097630
     /* 86EAC 800966AC 00000000 */   nop
     /* 86EB0 800966B0 0F80033C */  lui        $v1, %hi(D_800EC658)
     /* 86EB4 800966B4 58C66324 */  addiu      $v1, $v1, %lo(D_800EC658)

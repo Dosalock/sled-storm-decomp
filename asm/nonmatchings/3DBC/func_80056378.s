@@ -17,7 +17,7 @@ glabel func_80056378
     /* 46BA8 800563A8 00000000 */   nop
     /* 46BAC 800563AC 0C80043C */  lui        $a0, %hi(D_800C15FC)
     /* 46BB0 800563B0 FC15848C */  lw         $a0, %lo(D_800C15FC)($a0)
-    /* 46BB4 800563B4 24F7010C */  jal        func_8007DC90
+    /* 46BB4 800563B4 24F7010C */  jal        func_8007dc90
     /* 46BB8 800563B8 00000000 */   nop
     /* 46BBC 800563BC 0C80013C */  lui        $at, %hi(D_800C15E8)
     /* 46BC0 800563C0 E81522AC */  sw         $v0, %lo(D_800C15E8)($at)
@@ -37,7 +37,7 @@ glabel func_80056378
   .L800563F8:
     /* 46BF8 800563F8 0C80043C */  lui        $a0, %hi(D_800C15E8)
     /* 46BFC 800563FC E815848C */  lw         $a0, %lo(D_800C15E8)($a0)
-    /* 46C00 80056400 24F7010C */  jal        func_8007DC90
+    /* 46C00 80056400 24F7010C */  jal        func_8007dc90
     /* 46C04 80056404 00000000 */   nop
     /* 46C08 80056408 0C80013C */  lui        $at, %hi(D_800C15FC)
     /* 46C0C 8005640C FC1522AC */  sw         $v0, %lo(D_800C15FC)($at)

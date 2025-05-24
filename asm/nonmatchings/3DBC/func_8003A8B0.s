@@ -7,7 +7,7 @@ glabel func_8003A8B0
     /* 2B0B8 8003A8B8 21808000 */  addu       $s0, $a0, $zero
     /* 2B0BC 8003A8BC 1400BFAF */  sw         $ra, 0x14($sp)
     /* 2B0C0 8003A8C0 D803A48C */  lw         $a0, 0x3D8($a1)
-    /* 2B0C4 8003A8C4 D565010C */  jal        FUN_80059754
+    /* 2B0C4 8003A8C4 D565010C */  jal        func_80059754
     /* 2B0C8 8003A8C8 00000000 */   nop
     /* 2B0CC 8003A8CC 21204000 */  addu       $a0, $v0, $zero
     /* 2B0D0 8003A8D0 3000828C */  lw         $v0, 0x30($a0)

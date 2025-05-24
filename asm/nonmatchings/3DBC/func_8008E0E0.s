@@ -15,7 +15,7 @@ glabel func_8008E0E0
     /* 7E908 8008E108 06008010 */  beqz       $a0, .L8008E124
     /* 7E90C 8008E10C 21100000 */   addu      $v0, $zero, $zero
     /* 7E910 8008E110 21284000 */  addu       $a1, $v0, $zero
-    /* 7E914 8008E114 D938020C */  jal        FUN_8008e364
+    /* 7E914 8008E114 D938020C */  jal        func_8008e364
     /* 7E918 8008E118 40000624 */   addiu     $a2, $zero, 0x40
     /* 7E91C 8008E11C 000000AE */  sw         $zero, 0x0($s0)
     /* 7E920 8008E120 01000224 */  addiu      $v0, $zero, 0x1

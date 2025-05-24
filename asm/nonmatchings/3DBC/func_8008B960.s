@@ -29,7 +29,7 @@ glabel func_8008B960
     /* 7C1BC 8008B9BC 0C80053C */  lui        $a1, %hi(D_800BE6C8)
     /* 7C1C0 8008B9C0 C8E6A58C */  lw         $a1, %lo(D_800BE6C8)($a1)
   .L8008B9C4:
-    /* 7C1C4 8008B9C4 392A020C */  jal        FUN_8008a8e4
+    /* 7C1C4 8008B9C4 392A020C */  jal        func_8008a8e4
     /* 7C1C8 8008B9C8 21200002 */   addu      $a0, $s0, $zero
     /* 7C1CC 8008B9CC 0B004004 */  bltz       $v0, .L8008B9FC
     /* 7C1D0 8008B9D0 00000000 */   nop

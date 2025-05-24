@@ -156,7 +156,7 @@ glabel func_80071170
   .L800713AC:
     /* 61BAC 800713AC 0E80043C */  lui        $a0, %hi(D_800D8C88)
   .L800713B0:
-    /* 61BB0 800713B0 F7F1000C */  jal        func_8003C7DC
+    /* 61BB0 800713B0 F7F1000C */  jal        func_8003c7dc
     /* 61BB4 800713B4 888C8424 */   addiu     $a0, $a0, %lo(D_800D8C88)
     /* 61BB8 800713B8 0C80013C */  lui        $at, %hi(D_800C16C8)
     /* 61BBC 800713BC C81620AC */  sw         $zero, %lo(D_800C16C8)($at)
@@ -165,9 +165,9 @@ glabel func_80071170
     /* 61BC4 800713C4 21200002 */  addu       $a0, $s0, $zero
     /* 61BC8 800713C8 480300AE */  sw         $zero, 0x348($s0)
     /* 61BCC 800713CC 01004224 */  addiu      $v0, $v0, 0x1
-    /* 61BD0 800713D0 43C2010C */  jal        func_8007090C
+    /* 61BD0 800713D0 43C2010C */  jal        func_8007090c
     /* 61BD4 800713D4 6C0302AE */   sw        $v0, 0x36C($s0)
-    /* 61BD8 800713D8 A6CF000C */  jal        func_80033E98
+    /* 61BD8 800713D8 A6CF000C */  jal        func_80033e98
     /* 61BDC 800713DC 500302AE */   sw        $v0, 0x350($s0)
     /* 61BE0 800713E0 6403028E */  lw         $v0, 0x364($s0)
     /* 61BE4 800713E4 00000000 */  nop

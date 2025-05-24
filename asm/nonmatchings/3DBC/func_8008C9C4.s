@@ -41,7 +41,7 @@ glabel func_8008C9C4
     /* 7D24C 8008CA4C 00000000 */   nop
   .L8008CA50:
     /* 7D250 8008CA50 21200002 */  addu       $a0, $s0, $zero
-    /* 7D254 8008CA54 6B33020C */  jal        FUN_8008cdac
+    /* 7D254 8008CA54 6B33020C */  jal        func_8008cdac
     /* 7D258 8008CA58 FF000524 */   addiu     $a1, $zero, 0xFF
     /* 7D25C 8008CA5C 67330208 */  j          .L8008CD9C
     /* 7D260 8008CA60 00000000 */   nop
@@ -273,7 +273,7 @@ glabel func_8008C9C4
     /* 7D57C 8008CD7C 63330208 */  j          .L8008CD8C
     /* 7D580 8008CD80 00000000 */   nop
   .L8008CD84:
-    /* 7D584 8008CD84 382B020C */  jal        FUN_8008ace0
+    /* 7D584 8008CD84 382B020C */  jal        func_8008ace0
     /* 7D588 8008CD88 21200002 */   addu      $a0, $s0, $zero
   .L8008CD8C:
     /* 7D58C 8008CD8C 46000392 */  lbu        $v1, 0x46($s0)

@@ -7,7 +7,7 @@ glabel func_8008E318
     /* 7EB20 8008E320 0C80063C */  lui        $a2, %hi(D_800C1354)
     /* 7EB24 8008E324 5413C68C */  lw         $a2, %lo(D_800C1354)($a2)
     /* 7EB28 8008E328 1000BFAF */  sw         $ra, 0x10($sp)
-    /* 7EB2C 8008E32C 2539020C */  jal        FUN_8008e494
+    /* 7EB2C 8008E32C 2539020C */  jal        func_8008e494
     /* 7EB30 8008E330 21200000 */   addu      $a0, $zero, $zero
     /* 7EB34 8008E334 1000BF8F */  lw         $ra, 0x10($sp)
     /* 7EB38 8008E338 00000000 */  nop

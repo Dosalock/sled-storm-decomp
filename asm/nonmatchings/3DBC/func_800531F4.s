@@ -16,9 +16,9 @@ glabel func_800531F4
     /* 43A20 80053220 3000A2A3 */  sb         $v0, 0x30($sp)
     /* 43A24 80053224 3100A0A3 */  sb         $zero, 0x31($sp)
     /* 43A28 80053228 3200A0A3 */  sb         $zero, 0x32($sp)
-    /* 43A2C 8005322C 98FF010C */  jal        FUN_8007fe60
+    /* 43A2C 8005322C 98FF010C */  jal        func_8007fe60
     /* 43A30 80053230 3300A0A3 */   sb        $zero, 0x33($sp)
-    /* 43A34 80053234 FFFD010C */  jal        FUN_8007f7fc
+    /* 43A34 80053234 FFFD010C */  jal        func_8007f7fc
     /* 43A38 80053238 21200000 */   addu      $a0, $zero, $zero
     /* 43A3C 8005323C 7800BF8F */  lw         $ra, 0x78($sp)
     /* 43A40 80053240 00000000 */  nop

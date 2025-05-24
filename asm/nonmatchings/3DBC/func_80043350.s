@@ -35,15 +35,15 @@ glabel func_80043350
     /* 33BC8 800433C8 A8FF1026 */  addiu      $s0, $s0, %lo(D_800DFFA8)
     /* 33BCC 800433CC 21200002 */  addu       $a0, $s0, $zero
     /* 33BD0 800433D0 0C80053C */  lui        $a1, %hi(D_800C0620)
-    /* 33BD4 800433D4 9C11020C */  jal        func_80084670
+    /* 33BD4 800433D4 9C11020C */  jal        strcat
     /* 33BD8 800433D8 2006A524 */   addiu     $a1, $a1, %lo(D_800C0620)
     /* 33BDC 800433DC 21200002 */  addu       $a0, $s0, $zero
     /* 33BE0 800433E0 0180053C */  lui        $a1, %hi(D_800114DC)
-    /* 33BE4 800433E4 9C11020C */  jal        func_80084670
+    /* 33BE4 800433E4 9C11020C */  jal        strcat
     /* 33BE8 800433E8 DC14A524 */   addiu     $a1, $a1, %lo(D_800114DC)
-    /* 33BEC 800433EC 7166010C */  jal        func_800599C4
+    /* 33BEC 800433EC 7166010C */  jal        setPolyF3
     /* 33BF0 800433F0 35020424 */   addiu     $a0, $zero, 0x235
-    /* 33BF4 800433F4 E416020C */  jal        func_80085B90
+    /* 33BF4 800433F4 E416020C */  jal        puts
     /* 33BF8 800433F8 21200002 */   addu      $a0, $s0, $zero
     /* 33BFC 800433FC 21200002 */  addu       $a0, $s0, $zero
     /* 33C00 80043400 8D990100 */  break      1, 614
@@ -81,15 +81,15 @@ glabel func_80043350
     /* 33C7C 8004347C A8FF1026 */  addiu      $s0, $s0, %lo(D_800DFFA8)
     /* 33C80 80043480 21200002 */  addu       $a0, $s0, $zero
     /* 33C84 80043484 0C80053C */  lui        $a1, %hi(D_800C0620)
-    /* 33C88 80043488 9C11020C */  jal        func_80084670
+    /* 33C88 80043488 9C11020C */  jal        strcat
     /* 33C8C 8004348C 2006A524 */   addiu     $a1, $a1, %lo(D_800C0620)
     /* 33C90 80043490 21200002 */  addu       $a0, $s0, $zero
     /* 33C94 80043494 0180053C */  lui        $a1, %hi(D_800114DC)
-    /* 33C98 80043498 9C11020C */  jal        func_80084670
+    /* 33C98 80043498 9C11020C */  jal        strcat
     /* 33C9C 8004349C DC14A524 */   addiu     $a1, $a1, %lo(D_800114DC)
-    /* 33CA0 800434A0 7166010C */  jal        func_800599C4
+    /* 33CA0 800434A0 7166010C */  jal        setPolyF3
     /* 33CA4 800434A4 36020424 */   addiu     $a0, $zero, 0x236
-    /* 33CA8 800434A8 E416020C */  jal        func_80085B90
+    /* 33CA8 800434A8 E416020C */  jal        puts
     /* 33CAC 800434AC 21200002 */   addu      $a0, $s0, $zero
     /* 33CB0 800434B0 21200002 */  addu       $a0, $s0, $zero
     /* 33CB4 800434B4 8D990100 */  break      1, 614
@@ -119,7 +119,7 @@ glabel func_80043350
     /* 33D0C 8004350C 0000048E */  lw         $a0, 0x0($s0)
     /* 33D10 80043510 0A000696 */  lhu        $a2, 0xA($s0)
     /* 33D14 80043514 0C001026 */  addiu      $s0, $s0, 0xC
-    /* 33D18 80043518 780B010C */  jal        func_80042DE0
+    /* 33D18 80043518 780B010C */  jal        func_80042de0
     /* 33D1C 8004351C 01003126 */   addiu     $s1, $s1, 0x1
     /* 33D20 80043520 0000428E */  lw         $v0, 0x0($s2)
     /* 33D24 80043524 00000000 */  nop

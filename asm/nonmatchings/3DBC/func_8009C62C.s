@@ -27,7 +27,7 @@ glabel func_8009C62C
     /* 8CE80 8009C680 00000000 */   nop
     /* 8CE84 8009C684 841B80AF */  sw         $zero, %gp_rel(D_800C1410)($gp)
   .L8009C688:
-    /* 8CE88 8009C688 F811020C */  jal        FUN_800847e0
+    /* 8CE88 8009C688 F811020C */  jal        func_800847e0
     /* 8CE8C 8009C68C 21204002 */   addu      $a0, $s2, $zero
     /* 8CE90 8009C690 2A100202 */  slt        $v0, $s0, $v0
     /* 8CE94 8009C694 13004010 */  beqz       $v0, .L8009C6E4
