@@ -18,18 +18,17 @@ SECTIONS
 
     main_ROM_START = __romPos;
     main_VRAM = ADDR(.main);
-    .main 0x80010000 : AT(main_ROM_START) SUBALIGN(2)
+    .main 0x80010000 : AT(main_ROM_START) SUBALIGN(16)
     {
         FILL(0x00000000);
         main_RODATA_START = .;
-        asm/data/a3DBC.rodata.o(.rodata);
-        asm/data/a3DBC.rodata.o(.rodata);
-        asm/data/a3DBC.rodata.o(.rodata);
-        asm/data/a3DBC.rodata.o(.rodata);
-        asm/data/a3DBC.rodata.o(.rodata);
-        asm/data/a3DBC.rodata.o(.rodata);
-        asm/data/a3DBC.rodata.o(.rodata);
-        asm/data/a3DBC.rodata.o(.rodata);
+        src/3DBC.o(.rodata);
+        src/3DBC.o(.rodata);
+        src/3DBC.o(.rodata);
+        src/3DBC.o(.rodata);
+        src/3DBC.o(.rodata);
+        src/3DBC.o(.rodata);
+        src/3DBC.o(.rodata);
         src/3DBC.o(.rodata);
         . = ALIGN(., 16);
         main_RODATA_END = .;
@@ -40,14 +39,17 @@ SECTIONS
         main_TEXT_END = .;
         main_TEXT_SIZE = ABSOLUTE(main_TEXT_END - main_TEXT_START);
         main_DATA_START = .;
-        asm/data/a3DBC.rodata.o(.data);
         src/3DBC.o(.data);
-        asm/data/8f4d0.data.o(.data);
+        asm/data/data.data.o(.data);
         . = ALIGN(., 16);
         main_DATA_END = .;
         main_DATA_SIZE = ABSOLUTE(main_DATA_END - main_DATA_START);
+        main_SDATA_START = .;
+        asm/data/sdata.sdata.o(.sdata);
+        . = ALIGN(., 16);
+        main_SDATA_END = .;
+        main_SDATA_SIZE = ABSOLUTE(main_SDATA_END - main_SDATA_START);
         main_BSS_START = .;
-        asm/data/a3DBC.rodata.o(.bss);
         src/3DBC.o(.bss);
         . = ALIGN(., 16);
         main_BSS_END = .;

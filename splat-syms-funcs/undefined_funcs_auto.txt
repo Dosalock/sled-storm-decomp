@@ -1,0 +1,4 @@
+FORMAT_OBJ_320 = 0x80098DE4;
+_card_read = 0x80098E14;
+_card_status = 0x80098E24;
+func_80098e34 = 0x80098E34;

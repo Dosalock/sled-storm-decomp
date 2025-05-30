@@ -1,33 +1,29 @@
 build/slus_009.55.elf: \
     asm/header.o \
-    asm/data/a3DBC.rodata.o \
-    asm/data/a3DBC.rodata.o \
-    asm/data/a3DBC.rodata.o \
-    asm/data/a3DBC.rodata.o \
-    asm/data/a3DBC.rodata.o \
-    asm/data/a3DBC.rodata.o \
-    asm/data/a3DBC.rodata.o \
-    asm/data/a3DBC.rodata.o \
-    src/3DBC.o \
-    asm/data/a3DBC.rodata.o \
     src/3DBC.o \
     src/3DBC.o \
-    asm/data/a3DBC.rodata.o \
     src/3DBC.o \
-    asm/data/8f4d0.data.o
+    src/3DBC.o \
+    src/3DBC.o \
+    src/3DBC.o \
+    src/3DBC.o \
+    src/3DBC.o \
+    src/3DBC.o \
+    src/3DBC.o \
+    src/3DBC.o \
+    asm/data/data.data.o \
+    asm/data/sdata.sdata.o
 asm/header.o:
-asm/data/a3DBC.rodata.o:
-asm/data/a3DBC.rodata.o:
-asm/data/a3DBC.rodata.o:
-asm/data/a3DBC.rodata.o:
-asm/data/a3DBC.rodata.o:
-asm/data/a3DBC.rodata.o:
-asm/data/a3DBC.rodata.o:
-asm/data/a3DBC.rodata.o:
-src/3DBC.o:
-asm/data/a3DBC.rodata.o:
 src/3DBC.o:
 src/3DBC.o:
-asm/data/a3DBC.rodata.o:
 src/3DBC.o:
-asm/data/8f4d0.data.o:
+src/3DBC.o:
+src/3DBC.o:
+src/3DBC.o:
+src/3DBC.o:
+src/3DBC.o:
+src/3DBC.o:
+src/3DBC.o:
+src/3DBC.o:
+asm/data/data.data.o:
+asm/data/sdata.sdata.o:
