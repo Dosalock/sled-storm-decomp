@@ -1,7 +1,7 @@
 /**
  * Funcs asm source might have incorrect symbol of func_8008666C 
  * */
-
+#include "/include/context.h"
 #include <stddef.h>
 
 CdlLOC* CdIntToPos(int i, CdlLOC* p) {
