@@ -1,0 +1,21 @@
+# Inspector Feedback — Iteration 2
+
+Verdict: **FAIL**
+
+## Independently verified
+
+- Builder commit `88e3d7d` is limited to `progress.json`, `progress.svg`, `readme.md`, and `tools/scripts/progress_map.py`; it adds no executable, ISO, or compiler assets. The existing unrelated dirty files/submodule remain outside the commit. No files were staged.
+- The manifest has 1,482 unique entries and no ordinary assembly state: 45 local, 4 scratch, 3 draft, and 1,430 blocked. `progress_map.py --check` accepts every blocked target's size and SHA-256 against the split, and the two dlabel entries are excluded. The blocked state is necessary to make the inventory complete rather than silently leaving candidates as assembly.
+- I independently replayed `/assemble` for blocked records spanning the entire address range (`80013610`, `800137FC`, `80013824`, `800152B8`, `80030208`, `8003CF78`, `8006ACFC`, `8007F980`, `8008D2F8`, `80097730`, `8009E808`, and `8009E918`); all succeeded. Cromper's request log also records the Builder's bulk assembly requests.
+- I independently replayed `/compile`, `/assemble`, and `/diff` for all 44 local records whose evidence names cromper; every returned score was 0 and the recorded maxima matched. (The remaining local record, `func_80082660`, uses the separate historical GetClut workflow rather than cromper.) Fingerprints remain valid and the checker catches stale local inputs.
+- `func_8008E1CC` is correctly a current draft: an independent cromper replay scored `60/2000`; its older score-zero scratch is retained only in `historical_evidence`. README describes that distinction and does not claim a linked game match.
+- `python3 -m unittest discover -s tests -q` passed 25 tests; `python3 tools/scripts/progress_map.py --check` passed; `git diff --check` passed.
+
+## Required fixes
+
+1. **The 1,430 blocked records are too close to a generated bulk placeholder to prove attempted per-function classification.** All 1,430 have the same single `attempts` object (`/assemble`, `ps1`, `success`) and one of only six canned prose strings. For 398 records, the purported blocker is merely that no C draft exists and the instructions are not deemed unique; that is an absence of work, not a concrete semantic blocker. No source attempt, applicable preset trial, failure output, or per-function observation is retained. `/assemble` proves that the target can be submitted to cromper, not that decompilation was attempted for each function. Rework the ledger so blocked classification is backed by a function-specific concrete obstruction (or useful attempted candidate/compile evidence), rather than allowing a universal canned fallback to satisfy completeness.
+2. **At least five blocker categories are factually wrong.** `func_80083400`, `func_80083430`, `func_80083450`, `func_80083470`, and `func_80083490` contain `ctc2` GTE/cop2 writes, but are assigned the generic “no corresponding C draft / non-unique behavior” category. The manifest already has a distinct GTE category used for 32 other functions, so these five are contradictory rather than merely vague. Audit all generated category assignments, not just these examples.
+3. **Validation permits unsupported blocked claims.** `apply_evidence` checks only target size/hash and nonempty `evidence`; it never validates the presence/shape of `attempts`, ensures `/assemble` succeeded, or validates a structured blocker category. Convert blocker evidence into validated structured data and reject generic/missing/placeholder categories. This is necessary so future stale or fabricated entries cannot pass `--check`.
+4. **The cromper requirement is not fully represented for all local records.** `func_80082660` is status `local` but its evidence is a separate GetClut/GCC workflow, despite the acceptance criterion requiring every local match to have `/compile`, `/assemble`, `/diff` score-zero cromper evidence. Either replay it through cromper and record the source/context fingerprints, or keep it explicitly outside the local-cromper classification.
+
+The inventory UI, 8008E1CC correction, current README historical/local distinction, and quality gates are sound. The failure is the reliability and evidentiary truth of the exhaustive blocked inventory, plus the one local entry outside the required pipeline.

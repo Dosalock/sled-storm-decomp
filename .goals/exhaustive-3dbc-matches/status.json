@@ -1,7 +1,7 @@
 {
   "goal_id": "exhaustive-3dbc-matches",
-  "status": "inspecting",
-  "iteration": 1,
+  "status": "building",
+  "iteration": 3,
   "builder_model": "GPT:5.6-Luna",
   "inspector_model": "GPT:5.6-Sol",
   "initial_sha": "c0a93f35b06fd4c947cc63d5f46e5a53d195fde2",
@@ -11,6 +11,11 @@
       "iteration": 1,
       "verdict": "FAIL",
       "summary": "All 43 score-zero matches verified, but only 52/1482 code functions are classified; blockers and the 8E1CC close draft are misrepresented in progress evidence."
+    },
+    {
+      "iteration": 2,
+      "verdict": "FAIL",
+      "summary": "Inventory reaches 1,482 records, but 1,430 blockers rely on canned assemble-only placeholders, five GTE blockers are misclassified, and one local record lacks cromper evidence."
     }
   ]
 }
