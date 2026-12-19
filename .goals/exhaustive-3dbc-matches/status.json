@@ -1,7 +1,7 @@
 {
   "goal_id": "exhaustive-3dbc-matches",
   "status": "inspecting",
-  "iteration": 5,
+  "iteration": 6,
   "builder_model": "GPT:5.6-Luna",
   "inspector_model": "GPT:5.6-Sol",
   "initial_sha": "c0a93f35b06fd4c947cc63d5f46e5a53d195fde2",
@@ -31,6 +31,11 @@
       "iteration": 5,
       "verdict": "FAIL",
       "summary": "All 66 new results replay, but eight exact matches remain blocked: pointer exchanges, three call wrappers, and 8008EB4C; preset breadth and the 9-16 instruction population are incomplete."
+    },
+    {
+      "iteration": 6,
+      "verdict": "FAIL",
+      "summary": "Replay and counts pass, but four audited 9-12 blockers and two 13-16 leaves exact-match; audit validation accepts fabricated semantics and README misstates draft thresholds."
     }
   ]
 }
