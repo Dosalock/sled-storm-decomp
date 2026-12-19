@@ -1,7 +1,7 @@
 {
   "goal_id": "exhaustive-3dbc-matches",
   "status": "inspecting",
-  "iteration": 3,
+  "iteration": 4,
   "builder_model": "GPT:5.6-Luna",
   "inspector_model": "GPT:5.6-Sol",
   "initial_sha": "c0a93f35b06fd4c947cc63d5f46e5a53d195fde2",
@@ -21,6 +21,11 @@
       "iteration": 3,
       "verdict": "FAIL",
       "summary": "Eight new matches and GetClut verify, but 1,118 blocker observations omit delay-slot instructions, malformed evidence is accepted, and 8007F6F4 exactly matches despite being blocked."
+    },
+    {
+      "iteration": 4,
+      "verdict": "FAIL",
+      "summary": "All 14 new matches and all 1,408 recomputed blocker observations verify, but three more blocked trivial functions exact-match and 178 short patterns were not exhaustively resolved."
     }
   ]
 }
