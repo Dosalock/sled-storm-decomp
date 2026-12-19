@@ -80,6 +80,73 @@ def load_functions(root):
     return functions, skipped
 
 
+BLOCKED_CATEGORIES = {
+    "gte_register_intrinsic",
+    "ambiguous_split_boundary",
+    "exception_semantics",
+    "global_pointer_abi",
+    "fragment_boundary",
+    "external_call_abi",
+    "memory_type_ambiguity",
+    "relocation_and_object_abi",
+    "control_contract_ambiguity",
+    "register_contract_ambiguity",
+}
+
+
+def validate_blocker(root, entry, item):
+    blocker = entry.get("blocker")
+    if not isinstance(blocker, dict):
+        raise ValueError(f"blocked record lacks structured blocker: 0x{item['address']:08X}")
+    category = blocker.get("category")
+    if category not in BLOCKED_CATEGORIES:
+        raise ValueError(f"invalid blocked category for 0x{item['address']:08X}: {category}")
+    reason = blocker.get("reason")
+    if not isinstance(reason, str) or len(reason.strip()) < 40:
+        raise ValueError(f"function-specific blocked reason is required for 0x{item['address']:08X}")
+    observations = blocker.get("observations")
+    required = {
+        "instruction_count", "opcode_counts", "external_symbols",
+        "registers", "memory_operations", "control_transfers",
+        "gte_operations", "handwritten", "non_instruction_words", "assembly_sha256",
+    }
+    if not isinstance(observations, dict) or not required <= observations.keys():
+        raise ValueError(f"incomplete blocked observations for 0x{item['address']:08X}")
+    opcode_counts = observations["opcode_counts"]
+    if not isinstance(opcode_counts, dict) or not opcode_counts:
+        raise ValueError(f"invalid opcode observations for 0x{item['address']:08X}")
+    if any(not isinstance(op, str) or not isinstance(count, int) or count < 1 for op, count in opcode_counts.items()):
+        raise ValueError(f"invalid opcode observations for 0x{item['address']:08X}")
+    if observations["instruction_count"] != sum(opcode_counts.values()):
+        raise ValueError(f"instruction observations disagree for 0x{item['address']:08X}")
+    if not re.fullmatch(r"[0-9a-f]{64}", observations["assembly_sha256"]):
+        raise ValueError(f"blocked assembly fingerprint is invalid for 0x{item['address']:08X}")
+    assembly_path = root / f"asm/nonmatchings/3DBC/{item['name']}.s"
+    if not assembly_path.is_file() or hashlib.sha256(assembly_path.read_bytes()).hexdigest() != observations["assembly_sha256"]:
+        raise ValueError(f"blocked assembly observations are stale for 0x{item['address']:08X}")
+    attempts = entry.get("attempts")
+    if not isinstance(attempts, list) or len(attempts) != 1:
+        raise ValueError(f"blocked /assemble attempt is required for 0x{item['address']:08X}")
+    attempt = attempts[0]
+    if not isinstance(attempt, dict) or attempt.get("endpoint") != "/assemble" or attempt.get("platform") != "ps1" or attempt.get("result") != "success" or not attempt.get("purpose"):
+        raise ValueError(f"invalid blocked /assemble attempt for 0x{item['address']:08X}")
+    mnemonics = {str(op).lower() for op in observations["opcode_counts"]}
+    category_guards = {
+        "gte_register_intrinsic": bool(observations["gte_operations"]),
+        "exception_semantics": bool(mnemonics & {"break", "syscall"}),
+        "global_pointer_abi": "gp" in observations["registers"],
+        "fragment_boundary": observations["instruction_count"] == 1,
+        "external_call_abi": bool(mnemonics & {"jal", "jalr", "bal"}),
+        "memory_type_ambiguity": observations["memory_operations"] > 0,
+        "relocation_and_object_abi": observations["memory_operations"] > 0 and bool(observations["external_symbols"]),
+        "control_contract_ambiguity": observations["control_transfers"] > 0,
+        "register_contract_ambiguity": True,
+        "ambiguous_split_boundary": observations["non_instruction_words"] > 0,
+    }
+    if not category_guards[category]:
+        raise ValueError(f"blocked category is inconsistent for 0x{item['address']:08X}: {category}")
+
+
 def apply_evidence(root, functions, manifest):
     if manifest.get("schema_version") != 1 or not isinstance(manifest.get("entries"), list):
         raise ValueError("unsupported progress manifest")
@@ -111,8 +178,8 @@ def apply_evidence(root, functions, manifest):
         source = entry.get("source", "")
         if status != "blocked" and not (root / source).is_file():
             raise ValueError(f"missing source for 0x{address:08X}: {source}")
-        if status == "blocked" and not entry.get("evidence"):
-            raise ValueError(f"blocked evidence is required for 0x{address:08X}")
+        if status == "blocked":
+            validate_blocker(root, entry, item)
         stale = False
         if status == "local":
             fingerprints = entry.get("fingerprints")

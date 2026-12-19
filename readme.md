@@ -43,8 +43,8 @@ drafts `func_8002D544` and `func_8002D588`, and locally revalidated the
 unchanged `func_800135BC` and `func_8003A534` sources, alongside 39
 one-to-five-instruction assembly-only functions. The exact addresses, target
 hashes and input fingerprints are in `progress.json`; the generated map shows
-45 locally compared functions, including the previously verified `GetClut`
-and `func_8008F4D0` cases.
+53 locally compared functions, including the cromper-verified `GetClut` and
+`func_8008F4D0` cases.
 
 Every function in this batch was compiled through a local decomp.me Docker
 `cromper` `/compile` request, its target was assembled through `/assemble`, and
@@ -65,6 +65,45 @@ The earlier `func_8008F4D0` match remains represented by
 `/compile`, assemble the target through `/assemble`, and pass both returned ELF
 objects to `/diff`.
 
+### Saved decomp.me scratches
+
+The supplied `func_8002D544` scratches record the PS1 preset `psyq4.3` and
+flags `-O2 -fsigned-char -mel -g0 -G0`. Correcting the two swapped argument
+stores produced the exact local 68-byte match recorded above. The older
+scratch's `10/1700` with `match_override: true` is therefore historical
+context, not the current source's result.
+
+The scratch compiler preset is a recorded decomp.me identifier, not proof of
+the exact compiler/assembler binaries or that the local open-source substitute
+is identical.
+
+Five remaining saved scratches were compared against the verified retail
+executable. In each, the target instruction annotations match the executable,
+and the saved target and compiled object function ranges have identical bytes
+and equivalent relocation records (including relocation targets). The
+function sizes below exclude alignment padding. All five report a score of
+zero and have match override disabled:
+
+| Target | Function bytes | Saved compiler preset | Saved flags |
+| --- | ---: | --- | --- |
+| `func_80084820` | 108 | `psyq4.1` | `-O2 -g -fsigned-char -mel` |
+| `func_8009D4D0` | 120 | `psyq4.3` | `-O2 -mel -fsigned-char -g` |
+| `func_8007E668` | 108 | `psyq4.3` | `-O2 -g0 -mel -fsigned-char -G8` |
+| `func_8008E1CC` | 80 | `psyq4.3` | `-O2 -g` |
+| `func_8008666C` (`CdIntToPos` candidate) | 260 | `psyq4.3` | `-O2 -fsigned-char -G8 -mel -g` |
+
+`func_8008666C` has no relocations and its saved compiled function bytes
+directly match the executable. The other four contain relocations: equality
+of the saved object code and relocation records is strong matching evidence,
+but the saved compiled objects have not been independently linked to prove
+the final bytes. This establishes what was saved in the scratches, not that
+the current repository sources compile identically. Several use different
+includes or declarations; notably, the archived `func_8009D4D0` declares
+`D_800EE118` volatile, while the repository draft does not. Rebuild and compare
+the repository files and contexts before counting them as locally verified.
+Do not treat these differing preset names and flags as proof that the original
+game used multiple compilers or that each flag was necessary.
+
 Current close drafts remain drafts: the portable `func_8008E1CC` restructuring
 scores `60/2000` with `psyq4.3`; its remaining difference is the scheduling of
 the two global-address setup instructions. `progress.json` keeps that current
@@ -72,12 +111,13 @@ draft result and a separate `historical_evidence` note for the older matching
 scratch. Historical `func_8007E668` evidence remains scratch evidence while the
 repository's current source has not reproduced it.
 
-The inventory now classifies all 1,482 code candidates: 45 local, 4 scratch,
-3 draft, and 1,430 attempted blockers. Every blocked target was accepted by
-decomp.me's PS1 `/assemble` endpoint and retains its target size/hash plus a
-specific blocker category. This is an exhaustive *attempt/classification*
-ledger, not 1,482 C implementations or a claim that blocked functions are
-intrinsically impossible. `func_8008F464` lacks an independent return
+The inventory classifies all 1,482 code candidates: 53 local, 4 scratch,
+3 draft, and 1,422 blockers. Every blocked target was accepted by decomp.me's PS1 `/assemble` endpoint and now retains function-specific structured
+instruction, symbol, register, control-flow, memory, and assembly-fingerprint
+observations plus a validated blocker category. The five handwritten `ctc2`
+functions at `80083400`–`80083490` are correctly identified as GTE intrinsic
+blockers. This is an exhaustive *attempt/classification* ledger, not 1,482 C
+implementations or a claim that blocked functions are intrinsically impossible. `func_8008F464` lacks an independent return
 boundary, `func_80093B84` is a `break` trap target, and `func_80099B30` writes
 `$gp` directly; the remaining entries record comparable unresolved-semantic
 reasons rather than appearing as untouched assembly.
