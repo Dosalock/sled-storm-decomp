@@ -94,6 +94,58 @@ BLOCKED_CATEGORIES = {
 }
 
 
+ANNOTATED_LINE = re.compile(
+    r"^\s*/\*\s*[0-9a-fA-F]+\s+[0-9a-fA-F]+\s+[0-9a-fA-F]{8}\s*\*/\s+(\S+)(?:\s+(.*?))?\s*$"
+)
+SYMBOL = re.compile(r"\b(?:D_[0-9A-Fa-f]+|func_[0-9A-Fa-f]+|jtbl_[A-Za-z0-9_]+)\b")
+REGISTER = re.compile(r"\$([a-zA-Z0-9]+)")
+GTE_OPS = {"ctc2", "cfc2", "mtc2", "mfc2", "lwc2", "swc2", "cop2"}
+MEMORY_OPS = {"lw", "sw", "lhu", "sh", "lbu", "sb", "lwl", "lwr", "swl", "swr", "lh", "lb"}
+CONTROL_OPS = {
+    "beq", "bne", "beqz", "bnez", "bgez", "bgtz", "blez", "bltz",
+    "bc2f", "bc2t", "b", "j", "jr", "jal", "jalr", "bal", "break", "syscall",
+}
+
+
+def function_body(text, symbol):
+    start = re.search(r"^glabel\s+" + re.escape(symbol) + r"\s*$", text, re.MULTILINE)
+    end = re.search(r"^\.size\s+" + re.escape(symbol) + r"\s*,", text, re.MULTILINE) if start else None
+    if not start or not end or end.start() <= start.end():
+        raise ValueError(f"invalid function bounds for {symbol}")
+    return text[start.end():end.start()]
+
+
+def derive_blocker_observations(root, item):
+    path = root / f"asm/nonmatchings/3DBC/{item['name']}.s"
+    if not path.is_file():
+        raise ValueError(f"missing assembly for {item['name']}")
+    text = path.read_text(encoding="utf-8")
+    body = function_body(text, item["name"])
+    rows = []
+    for line in body.splitlines():
+        match = ANNOTATED_LINE.match(line)
+        if match:
+            rows.append((match.group(1).lower(), match.group(2) or ""))
+    if not rows:
+        raise ValueError(f"missing annotated instructions for {item['name']}")
+    opcodes = [opcode for opcode, _ in rows]
+    operands = "\n".join(operand for _, operand in rows)
+    opcode_counts = dict(sorted(Counter(opcodes).items()))
+    gte_operations = [opcode for opcode in opcodes if opcode in GTE_OPS or opcode.startswith("gte_")]
+    return {
+        "instruction_count": len(rows),
+        "opcode_counts": opcode_counts,
+        "external_symbols": sorted(set(SYMBOL.findall(operands))),
+        "registers": sorted(set(REGISTER.findall(operands))),
+        "memory_operations": sum(opcode in MEMORY_OPS for opcode in opcodes),
+        "control_transfers": sum(opcode in CONTROL_OPS for opcode in opcodes),
+        "gte_operations": gte_operations,
+        "handwritten": "handwritten" in body.lower(),
+        "non_instruction_words": sum(opcode == ".word" for opcode in opcodes),
+        "assembly_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+    }
+
+
 def validate_blocker(root, entry, item):
     blocker = entry.get("blocker")
     if not isinstance(blocker, dict):
@@ -112,18 +164,29 @@ def validate_blocker(root, entry, item):
     }
     if not isinstance(observations, dict) or not required <= observations.keys():
         raise ValueError(f"incomplete blocked observations for 0x{item['address']:08X}")
+    string_lists = ("external_symbols", "registers", "gte_operations")
+    for name in string_lists:
+        value = observations.get(name)
+        if not isinstance(value, list) or any(not isinstance(part, str) for part in value):
+            raise ValueError(f"invalid {name} observations for 0x{item['address']:08X}")
+    numeric_fields = ("instruction_count", "memory_operations", "control_transfers", "non_instruction_words")
+    for name in numeric_fields:
+        value = observations.get(name)
+        if type(value) is not int or value < 0:
+            raise ValueError(f"invalid {name} observation for 0x{item['address']:08X}")
+    if type(observations.get("handwritten")) is not bool:
+        raise ValueError(f"invalid handwritten observation for 0x{item['address']:08X}")
     opcode_counts = observations["opcode_counts"]
     if not isinstance(opcode_counts, dict) or not opcode_counts:
         raise ValueError(f"invalid opcode observations for 0x{item['address']:08X}")
-    if any(not isinstance(op, str) or not isinstance(count, int) or count < 1 for op, count in opcode_counts.items()):
+    if any(not isinstance(op, str) or type(count) is not int or count < 1 for op, count in opcode_counts.items()):
         raise ValueError(f"invalid opcode observations for 0x{item['address']:08X}")
-    if observations["instruction_count"] != sum(opcode_counts.values()):
-        raise ValueError(f"instruction observations disagree for 0x{item['address']:08X}")
-    if not re.fullmatch(r"[0-9a-f]{64}", observations["assembly_sha256"]):
+    fingerprint = observations["assembly_sha256"]
+    if not isinstance(fingerprint, str) or not re.fullmatch(r"[0-9a-f]{64}", fingerprint):
         raise ValueError(f"blocked assembly fingerprint is invalid for 0x{item['address']:08X}")
-    assembly_path = root / f"asm/nonmatchings/3DBC/{item['name']}.s"
-    if not assembly_path.is_file() or hashlib.sha256(assembly_path.read_bytes()).hexdigest() != observations["assembly_sha256"]:
-        raise ValueError(f"blocked assembly observations are stale for 0x{item['address']:08X}")
+    expected = derive_blocker_observations(root, item)
+    if observations != expected:
+        raise ValueError(f"blocked observations are stale or incorrect for 0x{item['address']:08X}")
     attempts = entry.get("attempts")
     if not isinstance(attempts, list) or len(attempts) != 1:
         raise ValueError(f"blocked /assemble attempt is required for 0x{item['address']:08X}")

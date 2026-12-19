@@ -42,9 +42,10 @@ function matches covering 620 target bytes. It corrected the two existing
 drafts `func_8002D544` and `func_8002D588`, and locally revalidated the
 unchanged `func_800135BC` and `func_8003A534` sources, alongside 39
 one-to-five-instruction assembly-only functions. The exact addresses, target
-hashes and input fingerprints are in `progress.json`; the generated map shows
-53 locally compared functions, including the cromper-verified `GetClut` and
-`func_8008F4D0` cases.
+hashes and input fingerprints are in `progress.json`; subsequent trivial
+accessor/setter audits added 14 more exact functions, including
+`func_8007F6F4`. The generated map now shows 67 locally compared functions,
+including the cromper-verified `GetClut` and `func_8008F4D0` cases.
 
 Every function in this batch was compiled through a local decomp.me Docker
 `cromper` `/compile` request, its target was assembled through `/assemble`, and
@@ -111,10 +112,13 @@ draft result and a separate `historical_evidence` note for the older matching
 scratch. Historical `func_8007E668` evidence remains scratch evidence while the
 repository's current source has not reproduced it.
 
-The inventory classifies all 1,482 code candidates: 53 local, 4 scratch,
-3 draft, and 1,422 blockers. Every blocked target was accepted by decomp.me's PS1 `/assemble` endpoint and now retains function-specific structured
-instruction, symbol, register, control-flow, memory, and assembly-fingerprint
-observations plus a validated blocker category. The five handwritten `ctc2`
+The inventory classifies all 1,482 code candidates: 67 local, 4 scratch,
+3 draft, and 1,408 blockers. Every blocked target was accepted by decomp.me's
+PS1 `/assemble` endpoint and retains observations recomputed from the complete
+`glabel` through `.size` body, including indented delay-slot instructions.
+The validator type-checks and recomputes instruction counts, opcode tables,
+symbols, registers, memory/control/GTE counts, handwritten markers,
+non-instruction words, and the assembly fingerprint. The five handwritten `ctc2`
 functions at `80083400`–`80083490` are correctly identified as GTE intrinsic
 blockers. This is an exhaustive *attempt/classification* ledger, not 1,482 C
 implementations or a claim that blocked functions are intrinsically impossible. `func_8008F464` lacks an independent return
