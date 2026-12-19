@@ -1,0 +1,16 @@
+{
+  "goal_id": "exhaustive-3dbc-matches",
+  "status": "inspecting",
+  "iteration": 1,
+  "builder_model": "GPT:5.6-Luna",
+  "inspector_model": "GPT:5.6-Sol",
+  "initial_sha": "c0a93f35b06fd4c947cc63d5f46e5a53d195fde2",
+  "created_at": "2026-12-19T13:12:47+01:00",
+  "history": [
+    {
+      "iteration": 1,
+      "verdict": "FAIL",
+      "summary": "All 43 score-zero matches verified, but only 52/1482 code functions are classified; blockers and the 8E1CC close draft are misrepresented in progress evidence."
+    }
+  ]
+}
