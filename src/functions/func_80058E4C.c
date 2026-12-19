@@ -1,0 +1,1 @@
+void func_80058E4C(char *p) { char *q=(char *)*(int *)(p+0x10); if (!q) return; *(short *)(q+0x18)=0; *(short *)(q+0x1A)=-1; *(int *)(q+0x1C)=0; *(int *)(q+0x20)=0; *(short *)(q+0x24)=-1; *(short *)(q+0x26)=-1; *(short *)(p+8)=0; *(short *)(p+10)=-1; *(int *)(p+0x14)=0; *(int *)(p+0x10)=0; }

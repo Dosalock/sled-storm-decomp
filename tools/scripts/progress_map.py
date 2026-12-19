@@ -214,6 +214,35 @@ PRESET_IDS = {
     "psyq3.3", "psyq4.3", "gcc2.7.2-psx", "gcc2.8.0-psx",
     "gcc2.8.1-psx", "gcc2.95.2-psx",
 }
+AUDIT_FLAG_PROFILES = {
+    "-O1/-O2 -g0 -fsigned-char -mel -G0/-G8",
+    *{
+        f"-{optimization} -g0 -fsigned-char -mel -{sdata}"
+        for optimization in ("O1", "O2")
+        for sdata in ("G0", "G8")
+    },
+}
+
+
+def audit_class(observations, source_present):
+    if source_present:
+        return "C candidate leaf"
+    opcodes = set(observations["opcode_counts"])
+    if "gp" in observations["registers"]:
+        return "gp-relative ABI leaf"
+    if observations["gte_operations"]:
+        return "coprocessor/GTE leaf"
+    if opcodes & {"break", "syscall"}:
+        return "exception/system leaf"
+    if opcodes & {"jal", "jalr", "bal"}:
+        return "call-wrapper ABI leaf"
+    if observations["memory_operations"] and observations["external_symbols"]:
+        return "relocated load/store leaf"
+    if observations["memory_operations"]:
+        return "load/store leaf"
+    if observations["control_transfers"]:
+        return "control-flow leaf"
+    return "register arithmetic leaf"
 
 
 def validate_small_audit(root, entry, item):
@@ -223,15 +252,23 @@ def validate_small_audit(root, entry, item):
     required = {
         "instruction_count", "gp_free", "candidate_class", "outcome",
         "rationale", "source_fingerprint", "preset_attempts",
+        "assembly_fingerprint", "attempts_sha256", "audit_sha256",
     }
     if not required <= audit.keys():
         raise ValueError(f"incomplete small audit for 0x{item['address']:08X}")
-    if type(audit["instruction_count"]) is not int or not (1 <= audit["instruction_count"] <= 12):
+    if type(audit["instruction_count"]) is not int or not (1 <= audit["instruction_count"] <= 16):
         raise ValueError(f"invalid small audit instruction count for 0x{item['address']:08X}")
-    if audit["instruction_count"] != derive_blocker_observations(root, item)["instruction_count"]:
+    observations = derive_blocker_observations(root, item)
+    if audit["instruction_count"] != observations["instruction_count"]:
         raise ValueError(f"stale small audit instruction count for 0x{item['address']:08X}")
-    if type(audit["gp_free"]) is not bool or not isinstance(audit["candidate_class"], str) or not audit["candidate_class"].strip():
-        raise ValueError(f"invalid small audit classification for 0x{item['address']:08X}")
+    source = entry.get("source")
+    if type(audit["gp_free"]) is not bool or audit["gp_free"] != ("gp" not in observations["registers"]):
+        raise ValueError(f"small audit gp_free disagrees with assembly for 0x{item['address']:08X}")
+    expected_class = audit_class(observations, bool(source))
+    if audit.get("candidate_class") != expected_class:
+        raise ValueError(f"small audit class disagrees with assembly for 0x{item['address']:08X}: {expected_class}")
+    if audit.get("assembly_fingerprint") != observations["assembly_sha256"]:
+        raise ValueError(f"small audit assembly fingerprint is stale for 0x{item['address']:08X}")
     if audit["outcome"] not in ("local score 0", "draft", "blocked"):
         raise ValueError(f"invalid small audit outcome for 0x{item['address']:08X}")
     if not isinstance(audit["rationale"], str) or len(audit["rationale"].strip()) < 20:
@@ -239,7 +276,6 @@ def validate_small_audit(root, entry, item):
     expected_status = {"local score 0": "local", "draft": "draft", "blocked": "blocked"}[audit["outcome"]]
     if entry.get("status") != expected_status:
         raise ValueError(f"small audit status mismatch for 0x{item['address']:08X}")
-    source = entry.get("source")
     fingerprint = audit.get("source_fingerprint")
     if source:
         path = root / source
@@ -252,22 +288,34 @@ def validate_small_audit(root, entry, item):
         raise ValueError(f"six preset attempts are required for 0x{item['address']:08X}")
     seen = set()
     for attempt in attempts:
-        if not isinstance(attempt, dict) or set(attempt) != {"compiler", "flags", "outcome", "details"}:
+        if not isinstance(attempt, dict) or not {"compiler", "flags", "outcome", "details"} <= attempt.keys():
             raise ValueError(f"invalid preset attempt for 0x{item['address']:08X}")
         compiler = attempt["compiler"]
         if compiler not in PRESET_IDS or compiler in seen:
             raise ValueError(f"duplicate/unknown preset for 0x{item['address']:08X}")
         seen.add(compiler)
-        if not isinstance(attempt["flags"], str) or not attempt["flags"]:
-            raise ValueError(f"missing preset flags for 0x{item['address']:08X}")
-        if attempt["outcome"] not in ("compiled-diffed", "no-candidate"):
+        if attempt["flags"] not in AUDIT_FLAG_PROFILES:
+            raise ValueError(f"invalid preset flags for 0x{item['address']:08X}")
+        if attempt["outcome"] not in ("compiled-diffed", "compile-error", "no-candidate"):
             raise ValueError(f"invalid preset outcome for 0x{item['address']:08X}")
+        score, maximum = attempt.get("score"), attempt.get("max_score")
+        if score is not None and (type(score) is not int or score < 0):
+            raise ValueError(f"invalid preset score for 0x{item['address']:08X}")
+        if maximum is not None and (type(maximum) is not int or maximum < 0):
+            raise ValueError(f"invalid preset maximum for 0x{item['address']:08X}")
+        if attempt["outcome"] == "compiled-diffed" and (score is None or maximum is None):
+            raise ValueError(f"compiled preset lacks score evidence for 0x{item['address']:08X}")
         if not isinstance(attempt["details"], str) or len(attempt["details"]) < 10:
             raise ValueError(f"missing preset outcome details for 0x{item['address']:08X}")
-        if source and attempt["outcome"] != "compiled-diffed":
-            raise ValueError(f"source audit requires compiled-diffed outcomes: 0x{item['address']:08X}")
         if not source and attempt["outcome"] != "no-candidate":
             raise ValueError(f"blocked audit requires no-candidate outcomes: 0x{item['address']:08X}")
+    attempts_bytes = json.dumps(attempts, sort_keys=True, separators=(",", ":")).encode()
+    if audit.get("attempts_sha256") != hashlib.sha256(attempts_bytes).hexdigest():
+        raise ValueError(f"small audit attempt hash is stale for 0x{item['address']:08X}")
+    unhashed = {name: value for name, value in audit.items() if name != "audit_sha256"}
+    audit_bytes = json.dumps(unhashed, sort_keys=True, separators=(",", ":")).encode()
+    if audit.get("audit_sha256") != hashlib.sha256(audit_bytes).hexdigest():
+        raise ValueError(f"small audit hash is stale for 0x{item['address']:08X}")
 
 
 def apply_evidence(root, functions, manifest):

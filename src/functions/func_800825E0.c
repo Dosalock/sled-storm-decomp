@@ -1,0 +1,1 @@
+short *func_800825E0(short *p, short a, short b, short c, short d) { p[0]=a; p[1]=b; p[2]=c; p[3]=d; p[4]=0; p[5]=0; p[6]=0; p[7]=0; ((char *)p)[17]=0; ((char *)p)[16]=0; ((char *)p)[19]=0; ((char *)p)[18]=0; return p; }

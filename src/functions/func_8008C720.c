@@ -1,0 +1,1 @@
+extern void (*D_800BE694)(void), (*D_800BE698)(void), (*D_800BE69C)(void); extern void func_8008C754(void),func_8008D0F8(void),func_8008C9C4(void); void func_8008C720(void) { D_800BE694=func_8008C754; D_800BE698=func_8008D0F8; D_800BE69C=func_8008C9C4; }

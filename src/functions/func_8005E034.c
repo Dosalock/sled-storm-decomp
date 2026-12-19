@@ -1,0 +1,1 @@
+extern char D_800A4850[]; void func_8005E034(char *p, int value) { int old = *(int *)(p + 0x68); *(int *)(p + 0x68) = (int)D_800A4850; *(short *)(p + 0xA8) = value; *(int *)(p + 0xAC) = 0; *(int *)(p + 0x6C) = old; *(int *)(p + 0x84) = *(int *)(D_800A4850 + 0x20); }

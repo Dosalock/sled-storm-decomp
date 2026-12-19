@@ -115,15 +115,19 @@ draft result and a separate `historical_evidence` note for the older matching
 scratch. Historical `func_8007E668` evidence remains scratch evidence while the
 repository's current source has not reproduced it.
 
-The inventory currently classifies all 1,482 code candidates: 128 local, 4
-scratch, 26 draft, and 1,324 blockers. A further 9–12 instruction pass audited
-96 functions and was not described as exhaustive: it found 13 more exact
-matches (including `80088F20`–`80088F48`, three wrappers, and `8008EB4C`) and
-retained five meaningful drafts. The 178-function small-leaf audit covers wrappers,
+The inventory currently classifies all 1,482 code candidates: 137 local, 4
+scratch, 30 draft, and 1,311 blockers. The 9–12 instruction population was audited separately; the iteration-6
+batch promoted five exacts from that population plus eight counterexamples
+from the prior <=8 population. Four additional exacts found in the audited
+9–12 remainder were then promoted (`8002E464`, `8003A4DC`, `8005E034`, and
+`800826E0`). Iteration 7 audited all 84 current 13–16 instruction functions,
+matching `800825E0` and `800981EC`, plus weighted/indexed/table leaves, and
+retained only sources with a concrete localized semantic reconstruction. The 178-function small-leaf audit covers wrappers,
 constant/global setters, indexed stores, structure stores, predicates, and
 pointer transformations; `8005E7E4`, `800747FC`, and `800916E8` all reached
-score 0. Close non-exact sources are retained only where the score was 10 or
-less and instruction differences remain useful. Every blocked target was
+score 0. Close non-exact sources are retained only when the candidate exposes
+a specific local register/order or ABI difference useful for the next pass;
+they are not restricted to an arbitrary score threshold. Every blocked target was
 accepted by decomp.me's PS1 `/assemble` endpoint and retains observations
 recomputed from the complete `glabel` through `.size` body, including indented
 delay-slot instructions.
@@ -131,8 +135,9 @@ The validator type-checks and recomputes instruction counts, opcode tables,
 symbols, registers, memory/control/GTE counts, handwritten markers,
 non-instruction words, and the assembly fingerprint. The five handwritten `ctc2`
 functions at `80083400`–`80083490` are correctly identified as GTE intrinsic
-blockers. This is an exhaustive *attempt/classification* ledger, not 1,482 C
-implementations or a claim that blocked functions are intrinsically impossible. `func_8008F464` lacks an independent return
+blockers. This is a complete *classification ledger* for the split, not a
+claim that all feasible C candidates have been exhausted: larger instruction
+populations remain for later passes, and blocked is not proof of impossibility. `func_8008F464` lacks an independent return
 boundary, `func_80093B84` is a `break` trap target, and `func_80099B30` writes
 `$gp` directly; the remaining entries record comparable unresolved-semantic
 reasons rather than appearing as untouched assembly.
