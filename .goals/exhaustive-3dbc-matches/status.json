@@ -1,7 +1,7 @@
 {
   "goal_id": "exhaustive-3dbc-matches",
-  "status": "inspecting",
-  "iteration": 7,
+  "status": "blocked",
+  "iteration": 8,
   "builder_model": "GPT:5.6-Luna",
   "inspector_model": "GPT:5.6-Sol",
   "initial_sha": "c0a93f35b06fd4c947cc63d5f46e5a53d195fde2",
@@ -21,6 +21,31 @@
       "iteration": 3,
       "verdict": "FAIL",
       "summary": "Eight new matches and GetClut verify, but 1,118 blocker observations omit delay-slot instructions, malformed evidence is accepted, and 8007F6F4 exactly matches despite being blocked."
+    },
+    {
+      "iteration": 4,
+      "verdict": "FAIL",
+      "summary": "Observation validation was fixed and 14 matches replayed, but three more exact small functions remained blocked."
+    },
+    {
+      "iteration": 5,
+      "verdict": "FAIL",
+      "summary": "The short-function audit produced 48 more exact matches, but broader preset coverage exposed eight omissions."
+    },
+    {
+      "iteration": 6,
+      "verdict": "FAIL",
+      "summary": "The 9-12 instruction audit added 13 exact results, but four omissions and actionable 13-16 matches remained."
+    },
+    {
+      "iteration": 7,
+      "verdict": "FAIL",
+      "summary": "The 13-16 audit added further exact results, but one audited exact and two 17-24 exact functions remained."
+    },
+    {
+      "iteration": 8,
+      "verdict": "BLOCKED",
+      "summary": "Stopped at the user's request after reporting the repository state as broken; no further agent iteration is active."
     },
     {
       "iteration": 4,
