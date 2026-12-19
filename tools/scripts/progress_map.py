@@ -210,6 +210,66 @@ def validate_blocker(root, entry, item):
         raise ValueError(f"blocked category is inconsistent for 0x{item['address']:08X}: {category}")
 
 
+PRESET_IDS = {
+    "psyq3.3", "psyq4.3", "gcc2.7.2-psx", "gcc2.8.0-psx",
+    "gcc2.8.1-psx", "gcc2.95.2-psx",
+}
+
+
+def validate_small_audit(root, entry, item):
+    audit = entry.get("small_audit")
+    if not isinstance(audit, dict):
+        raise ValueError(f"small audit is missing for 0x{item['address']:08X}")
+    required = {
+        "instruction_count", "gp_free", "candidate_class", "outcome",
+        "rationale", "source_fingerprint", "preset_attempts",
+    }
+    if not required <= audit.keys():
+        raise ValueError(f"incomplete small audit for 0x{item['address']:08X}")
+    if type(audit["instruction_count"]) is not int or not (1 <= audit["instruction_count"] <= 12):
+        raise ValueError(f"invalid small audit instruction count for 0x{item['address']:08X}")
+    if audit["instruction_count"] != derive_blocker_observations(root, item)["instruction_count"]:
+        raise ValueError(f"stale small audit instruction count for 0x{item['address']:08X}")
+    if type(audit["gp_free"]) is not bool or not isinstance(audit["candidate_class"], str) or not audit["candidate_class"].strip():
+        raise ValueError(f"invalid small audit classification for 0x{item['address']:08X}")
+    if audit["outcome"] not in ("local score 0", "draft", "blocked"):
+        raise ValueError(f"invalid small audit outcome for 0x{item['address']:08X}")
+    if not isinstance(audit["rationale"], str) or len(audit["rationale"].strip()) < 20:
+        raise ValueError(f"invalid small audit rationale for 0x{item['address']:08X}")
+    expected_status = {"local score 0": "local", "draft": "draft", "blocked": "blocked"}[audit["outcome"]]
+    if entry.get("status") != expected_status:
+        raise ValueError(f"small audit status mismatch for 0x{item['address']:08X}")
+    source = entry.get("source")
+    fingerprint = audit.get("source_fingerprint")
+    if source:
+        path = root / source
+        if not path.is_file() or fingerprint != hashlib.sha256(path.read_bytes()).hexdigest():
+            raise ValueError(f"small audit source fingerprint is stale for 0x{item['address']:08X}")
+    elif fingerprint is not None:
+        raise ValueError(f"blocked small audit cannot have a source fingerprint: 0x{item['address']:08X}")
+    attempts = audit.get("preset_attempts")
+    if not isinstance(attempts, list) or len(attempts) != len(PRESET_IDS):
+        raise ValueError(f"six preset attempts are required for 0x{item['address']:08X}")
+    seen = set()
+    for attempt in attempts:
+        if not isinstance(attempt, dict) or set(attempt) != {"compiler", "flags", "outcome", "details"}:
+            raise ValueError(f"invalid preset attempt for 0x{item['address']:08X}")
+        compiler = attempt["compiler"]
+        if compiler not in PRESET_IDS or compiler in seen:
+            raise ValueError(f"duplicate/unknown preset for 0x{item['address']:08X}")
+        seen.add(compiler)
+        if not isinstance(attempt["flags"], str) or not attempt["flags"]:
+            raise ValueError(f"missing preset flags for 0x{item['address']:08X}")
+        if attempt["outcome"] not in ("compiled-diffed", "no-candidate"):
+            raise ValueError(f"invalid preset outcome for 0x{item['address']:08X}")
+        if not isinstance(attempt["details"], str) or len(attempt["details"]) < 10:
+            raise ValueError(f"missing preset outcome details for 0x{item['address']:08X}")
+        if source and attempt["outcome"] != "compiled-diffed":
+            raise ValueError(f"source audit requires compiled-diffed outcomes: 0x{item['address']:08X}")
+        if not source and attempt["outcome"] != "no-candidate":
+            raise ValueError(f"blocked audit requires no-candidate outcomes: 0x{item['address']:08X}")
+
+
 def apply_evidence(root, functions, manifest):
     if manifest.get("schema_version") != 1 or not isinstance(manifest.get("entries"), list):
         raise ValueError("unsupported progress manifest")
@@ -257,6 +317,10 @@ def apply_evidence(root, functions, manifest):
         item.update(status=status, source=source, evidence=entry.get("evidence", ""))
         if stale:
             item["evidence"] = "Local comparison is stale: a recorded input changed."
+        if "small_audit" in entry:
+            validate_small_audit(root, entry, item)
+        elif status == "blocked" and item["size"] <= 48:
+            raise ValueError(f"missing small audit for blocked <=12-instruction function: 0x{address:08X}")
     if manifest.get("inventory") == "complete":
         unclassified = [item for item in functions if item["status"] == "assembly"]
         if unclassified:

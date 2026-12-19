@@ -115,8 +115,11 @@ draft result and a separate `historical_evidence` note for the older matching
 scratch. Historical `func_8007E668` evidence remains scratch evidence while the
 repository's current source has not reproduced it.
 
-The inventory classifies all 1,482 code candidates: 115 local, 4 scratch,
-21 draft, and 1,342 blockers. The 178-function small-leaf audit covers wrappers,
+The inventory currently classifies all 1,482 code candidates: 128 local, 4
+scratch, 26 draft, and 1,324 blockers. A further 9–12 instruction pass audited
+96 functions and was not described as exhaustive: it found 13 more exact
+matches (including `80088F20`–`80088F48`, three wrappers, and `8008EB4C`) and
+retained five meaningful drafts. The 178-function small-leaf audit covers wrappers,
 constant/global setters, indexed stores, structure stores, predicates, and
 pointer transformations; `8005E7E4`, `800747FC`, and `800916E8` all reached
 score 0. Close non-exact sources are retained only where the score was 10 or
