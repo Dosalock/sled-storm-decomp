@@ -1,0 +1,1 @@
+void func_8005D440(char *p, short value) { int flags = *(int *)(p + 0x10C); short old = *(short *)(p + 0xAA); *(short *)(p + 0xB0) = value; *(int *)(p + 0x10C) = flags | 0x20; *(short *)(p + 0xB2) = old; }

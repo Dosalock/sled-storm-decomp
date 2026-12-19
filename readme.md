@@ -43,9 +43,12 @@ drafts `func_8002D544` and `func_8002D588`, and locally revalidated the
 unchanged `func_800135BC` and `func_8003A534` sources, alongside 39
 one-to-five-instruction assembly-only functions. The exact addresses, target
 hashes and input fingerprints are in `progress.json`; subsequent trivial
-accessor/setter audits added 14 more exact functions, including
-`func_8007F6F4`. The generated map now shows 67 locally compared functions,
-including the cromper-verified `GetClut` and `func_8008F4D0` cases.
+accessor/setter audits added 14 functions including `func_8007F6F4`. The next
+systematic audit generated and cromper-diffed candidates for all 178 blocked
+functions of at most eight instructions. It promoted 48 score-zero matches,
+retained 18 useful close drafts, and left 112 with concrete audited blockers.
+The generated map now shows 115 locally compared functions, including the
+cromper-verified `GetClut` and `func_8008F4D0` cases.
 
 Every function in this batch was compiled through a local decomp.me Docker
 `cromper` `/compile` request, its target was assembled through `/assemble`, and
@@ -112,10 +115,15 @@ draft result and a separate `historical_evidence` note for the older matching
 scratch. Historical `func_8007E668` evidence remains scratch evidence while the
 repository's current source has not reproduced it.
 
-The inventory classifies all 1,482 code candidates: 67 local, 4 scratch,
-3 draft, and 1,408 blockers. Every blocked target was accepted by decomp.me's
-PS1 `/assemble` endpoint and retains observations recomputed from the complete
-`glabel` through `.size` body, including indented delay-slot instructions.
+The inventory classifies all 1,482 code candidates: 115 local, 4 scratch,
+21 draft, and 1,342 blockers. The 178-function small-leaf audit covers wrappers,
+constant/global setters, indexed stores, structure stores, predicates, and
+pointer transformations; `8005E7E4`, `800747FC`, and `800916E8` all reached
+score 0. Close non-exact sources are retained only where the score was 10 or
+less and instruction differences remain useful. Every blocked target was
+accepted by decomp.me's PS1 `/assemble` endpoint and retains observations
+recomputed from the complete `glabel` through `.size` body, including indented
+delay-slot instructions.
 The validator type-checks and recomputes instruction counts, opcode tables,
 symbols, registers, memory/control/GTE counts, handwritten markers,
 non-instruction words, and the assembly fingerprint. The five handwritten `ctc2`

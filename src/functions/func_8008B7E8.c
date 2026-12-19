@@ -1,0 +1,1 @@
+void func_8008B7E8(char *p, int value) { p[0x37] = 0x46; *(char **)(p + 0x2C) = p + 0x24; p[0x24] = value; p[0x36] = 1; }
