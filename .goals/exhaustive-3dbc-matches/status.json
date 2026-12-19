@@ -1,7 +1,7 @@
 {
   "goal_id": "exhaustive-3dbc-matches",
   "status": "inspecting",
-  "iteration": 6,
+  "iteration": 7,
   "builder_model": "GPT:5.6-Luna",
   "inspector_model": "GPT:5.6-Sol",
   "initial_sha": "c0a93f35b06fd4c947cc63d5f46e5a53d195fde2",
@@ -36,6 +36,11 @@
       "iteration": 6,
       "verdict": "FAIL",
       "summary": "Replay and counts pass, but four audited 9-12 blockers and two 13-16 leaves exact-match; audit validation accepts fabricated semantics and README misstates draft thresholds."
+    },
+    {
+      "iteration": 7,
+      "verdict": "FAIL",
+      "summary": "All 14 claimed replays, 84-function census, hashes, counts, and gates verify, but audited 80082620 and broader 80033FD4/800814F8 exact-match; validator accepts fabricated scores."
     }
   ]
 }
