@@ -1,6 +1,6 @@
 {
   "goal_id": "exhaustive-3dbc-matches",
-  "status": "building",
+  "status": "inspecting",
   "iteration": 3,
   "builder_model": "GPT:5.6-Luna",
   "inspector_model": "GPT:5.6-Sol",
@@ -16,6 +16,11 @@
       "iteration": 2,
       "verdict": "FAIL",
       "summary": "Inventory reaches 1,482 records, but 1,430 blockers rely on canned assemble-only placeholders, five GTE blockers are misclassified, and one local record lacks cromper evidence."
+    },
+    {
+      "iteration": 3,
+      "verdict": "FAIL",
+      "summary": "Eight new matches and GetClut verify, but 1,118 blocker observations omit delay-slot instructions, malformed evidence is accepted, and 8007F6F4 exactly matches despite being blocked."
     }
   ]
 }
