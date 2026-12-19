@@ -1,0 +1,256 @@
+#!/usr/bin/env python3
+"""Generate a byte-weighted map of the project's known function split."""
+
+import argparse
+import hashlib
+import html
+import json
+import math
+import re
+import sys
+from collections import Counter
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+INSTRUCTION = re.compile(r"/\*\s*([0-9a-fA-F]+)\s+([0-9a-fA-F]{8})\s+([0-9a-fA-F]{8})\s*\*/")
+COLORS = {
+    "local": "#48e4b1",
+    "scratch": "#edb85c",
+    "draft": "#729ef3",
+    "blocked": "#df6c75",
+    "assembly": "#30435b",
+}
+LABELS = {
+    "local": "Locally compared",
+    "scratch": "Saved scratch",
+    "draft": "C draft",
+    "blocked": "Attempted / blocked",
+    "assembly": "Assembly",
+}
+
+
+def load_functions(root):
+    directory = root / "asm/nonmatchings/3DBC"
+    if not directory.is_dir():
+        raise ValueError(f"missing split directory: {directory}")
+    functions = []
+    skipped = 0
+    for path in sorted(directory.glob("*.s")):
+        text = path.read_text(encoding="utf-8")
+        symbol = path.stem
+        pattern = re.compile(r"^glabel\s+" + re.escape(symbol) + r"\s*$", re.MULTILINE)
+        start = pattern.search(text)
+        if not start:
+            if re.search(r"^dlabel\s+" + re.escape(symbol) + r"\s*$", text, re.MULTILINE):
+                skipped += 1
+                continue
+            raise ValueError(f"{path}: missing function label")
+        end = re.search(r"^\.size\s+" + re.escape(symbol) + r"\s*,", text[start.end():], re.MULTILINE)
+        if not end:
+            raise ValueError(f"{path}: missing function size")
+        body = text[start.end():start.end() + end.start()]
+        annotations = INSTRUCTION.findall(body)
+        if not annotations:
+            raise ValueError(f"{path}: missing instruction annotations")
+        addresses = [int(item[1], 16) for item in annotations]
+        if any(address != addresses[0] + index * 4 for index, address in enumerate(addresses)):
+            raise ValueError(f"{path}: non-contiguous instruction annotations")
+        offsets = [int(item[0], 16) for item in annotations]
+        if any(offset != offsets[0] + index * 4 for index, offset in enumerate(offsets)):
+            raise ValueError(f"{path}: non-contiguous file offsets")
+        if symbol != f"func_{addresses[0]:08X}":
+            raise ValueError(f"{path}: function address does not match symbol")
+        functions.append({
+            "address": addresses[0],
+            "size": len(addresses) * 4,
+            "target_sha256": hashlib.sha256(
+                bytes.fromhex("".join(item[2] for item in annotations))
+            ).hexdigest(),
+            "name": symbol,
+            "status": "assembly",
+            "source": "",
+            "evidence": "",
+        })
+    functions.sort(key=lambda item: item["address"])
+    for left, right in zip(functions, functions[1:]):
+        if left["address"] + left["size"] > right["address"]:
+            raise ValueError(f"overlapping functions: {left['name']} and {right['name']}")
+    if not functions:
+        raise ValueError("no functions found in split")
+    return functions, skipped
+
+
+def apply_evidence(root, functions, manifest):
+    if manifest.get("schema_version") != 1 or not isinstance(manifest.get("entries"), list):
+        raise ValueError("unsupported progress manifest")
+    by_address = {item["address"]: item for item in functions}
+    for directory in ("src/functions", "src/work_in_progress"):
+        for path in sorted((root / directory).glob("func_*.c")):
+            match = re.fullmatch(r"func_([0-9A-Fa-f]{8})", path.stem)
+            if not match:
+                raise ValueError(f"unrecognized draft filename: {path}")
+            address = int(match.group(1), 16)
+            if address not in by_address:
+                raise ValueError(f"draft has no split function: {path}")
+            by_address[address].update(status="draft", source=str(path.relative_to(root)))
+    seen = set()
+    for entry in manifest["entries"]:
+        address = int(entry["address"], 16)
+        if address in seen or address not in by_address:
+            raise ValueError(f"duplicate or unknown evidence address: 0x{address:08X}")
+        seen.add(address)
+        status = entry["status"]
+        if status not in ("local", "scratch", "draft", "blocked"):
+            raise ValueError(f"invalid status for 0x{address:08X}: {status}")
+        item = by_address[address]
+        if status in ("local", "scratch", "blocked") and (
+            entry.get("target_size") != item["size"]
+            or entry.get("target_sha256") != item["target_sha256"]
+        ):
+            raise ValueError(f"evidence target changed for 0x{address:08X}")
+        source = entry.get("source", "")
+        if status != "blocked" and not (root / source).is_file():
+            raise ValueError(f"missing source for 0x{address:08X}: {source}")
+        if status == "blocked" and not entry.get("evidence"):
+            raise ValueError(f"blocked evidence is required for 0x{address:08X}")
+        stale = False
+        if status == "local":
+            fingerprints = entry.get("fingerprints")
+            if not isinstance(fingerprints, dict) or source not in fingerprints:
+                raise ValueError(f"local evidence requires source fingerprints: 0x{address:08X}")
+            for name, expected in fingerprints.items():
+                path = root / name
+                if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != expected:
+                    stale = True
+            if stale:
+                status = "draft"
+        item.update(status=status, source=source, evidence=entry.get("evidence", ""))
+        if stale:
+            item["evidence"] = "Local comparison is stale: a recorded input changed."
+    if manifest.get("inventory") == "complete":
+        unclassified = [item for item in functions if item["status"] == "assembly"]
+        if unclassified:
+            names = ", ".join(item["name"] for item in unclassified[:3])
+            raise ValueError(
+                f"complete inventory has {len(unclassified)} unclassified functions: {names}"
+            )
+
+
+def layout(items, x, y, width, height):
+    """Partition rectangles recursively by byte weight, preserving address order."""
+    if not items:
+        return []
+    if len(items) == 1:
+        return [(items[0], x, y, width, height)]
+    total = sum(item["size"] for item in items)
+    target = total / 2
+    running = 0
+    split = 1
+    best = math.inf
+    for index, item in enumerate(items[:-1], 1):
+        running += item["size"]
+        distance = abs(target - running)
+        if distance < best:
+            split, best = index, distance
+    first, second = items[:split], items[split:]
+    ratio = sum(item["size"] for item in first) / total
+    if width >= height:
+        portion = width * ratio
+        return layout(first, x, y, portion, height) + layout(second, x + portion, y, width - portion, height)
+    portion = height * ratio
+    return layout(first, x, y, width, portion) + layout(second, x, y + portion, width, height - portion)
+
+
+def render(functions, skipped):
+    counts = Counter(item["status"] for item in functions)
+    total_bytes = sum(item["size"] for item in functions)
+    buckets = {}
+    for item in functions:
+        buckets.setdefault(item["address"] & 0xFFFF0000, []).append(item)
+    bands = sorted(buckets)
+    columns = 3
+    rows = (len(bands) + columns - 1) // columns
+    panel_width, panel_height = 376, 180
+    height = 265 + rows * (panel_height + 12)
+    parts = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="{height}" viewBox="0 0 1200 {height}" role="img" aria-labelledby="title description">',
+        '<title id="title">Sled Storm decompilation map</title>',
+        '<desc id="description">Byte-weighted rectangles show known split functions grouped by address. Colors separate locally compared code, saved scratch evidence, drafts, audited blockers, and assembly.</desc>',
+        '<rect width="100%" height="100%" rx="18" fill="#0c1524"/>',
+        '<g font-family="system-ui, sans-serif">',
+        '<text x="32" y="48" fill="#eaf4ff" font-size="25" font-weight="700">SLED STORM  /  DECOMP MAP</text>',
+        '<text x="32" y="73" fill="#a5b8ce" font-size="13">Known function split · tile area tracks function bytes within each address band</text>',
+        f'<text x="32" y="105" fill="#eaf4ff" font-size="16" font-weight="600">{len(functions):,} functions</text>',
+        f'<text x="192" y="105" fill="#a5b8ce" font-size="14">{total_bytes:,} known code bytes</text>',
+        '<text x="32" y="129" fill="#a5b8ce" font-size="12">Historical scratch matches are not verified builds of the current source.</text>',
+    ]
+    for index, status in enumerate(("local", "scratch", "draft", "blocked", "assembly")):
+        x = 32 + index * 232
+        parts.extend([
+            f'<rect x="{x}" y="151" width="12" height="12" rx="2" fill="{COLORS[status]}"/>',
+            f'<text x="{x + 19}" y="161" fill="#cbd8e8" font-size="12">{LABELS[status]}: {counts[status]:,}</text>',
+        ])
+    for index, band in enumerate(bands):
+        bx = 24 + index % columns * 392
+        by = 180 + index // columns * (panel_height + 12)
+        items = buckets[band]
+        parts.extend([
+            f'<rect x="{bx}" y="{by}" width="{panel_width}" height="{panel_height}" rx="7" fill="#152236" stroke="#293b52"/>',
+            f'<text x="{bx + 10}" y="{by + 19}" fill="#dbe9f8" font-size="12" font-weight="600">0x{band:08X} – 0x{band + 0xFFFF:08X}</text>',
+            f'<text x="{bx + panel_width - 10}" y="{by + 19}" text-anchor="end" fill="#91a7bf" font-size="11">{len(items)} functions</text>',
+        ])
+        for item, x, y, w, h in layout(items, bx + 8, by + 28, panel_width - 16, panel_height - 36):
+            title = (f'{item["name"]} · 0x{item["address"]:08X} · {item["size"]} bytes · '
+                     f'{LABELS[item["status"]]}')
+            if item["source"]:
+                title += f' · {item["source"]}'
+            if item["evidence"]:
+                title += f' · {item["evidence"]}'
+            parts.append(
+                f'<rect x="{x:.2f}" y="{y:.2f}" width="{w:.2f}" height="{h:.2f}" '
+                f'fill="{COLORS[item["status"]]}" stroke="#0c1524" stroke-width="0.7">'
+                f'<title>{html.escape(title)}</title></rect>'
+            )
+    parts.append(
+        f'<text x="32" y="{height - 22}" fill="#91a7bf" font-size="11">'
+        f'Coverage: asm/nonmatchings/3DBC only · {skipped} data-labelled entries excluded · '
+        'not a whole-game completion percentage</text>'
+    )
+    parts.extend(["</g>", "</svg>"])
+    return "\n".join(parts) + "\n"
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    action = parser.add_mutually_exclusive_group()
+    action.add_argument("--check", action="store_true", help="fail if the checked-in graphic is stale")
+    action.add_argument("--describe", metavar="ADDRESS", help="show a function's status and target fingerprint")
+    args = parser.parse_args()
+    try:
+        functions, skipped = load_functions(ROOT)
+        manifest = json.loads((ROOT / "progress.json").read_text(encoding="utf-8"))
+        apply_evidence(ROOT, functions, manifest)
+        if args.describe:
+            address = int(args.describe, 0)
+            item = next((item for item in functions if item["address"] == address), None)
+            if item is None:
+                raise ValueError(f"unknown function address: 0x{address:08X}")
+            print(json.dumps({**item, "address": f"0x{address:08X}"}, indent=2))
+            return 0
+        graphic = render(functions, skipped)
+        output = ROOT / "progress.svg"
+        if args.check:
+            if not output.is_file() or output.read_text(encoding="utf-8") != graphic:
+                raise ValueError("progress.svg is stale; run python3 tools/scripts/progress_map.py")
+            print(f"Progress map is up to date: {len(functions):,} functions")
+        else:
+            output.write_text(graphic, encoding="utf-8")
+            print(f"Generated {output}: {len(functions):,} functions")
+    except (OSError, ValueError, KeyError, TypeError, json.JSONDecodeError) as error:
+        print(f"error: {error}", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
