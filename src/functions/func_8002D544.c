@@ -1,20 +1,17 @@
-#include <../include/context.h>
-void FUN_8002d544(u_char* param_1_00,char* param_2,char* param_3,char* param_4,
-                 char* param_1)
+void func_8002D544(unsigned char *entry, char *value1, char *value2,
+                  char *value3, char *value4) {
+  int index = 0;
 
-{
-  int iVar1 = 0;
   do {
-    iVar1 += 1;
-    if (*(u_char *)(param_1_00 + 0x26) == 0xff) {
-      *(char *)(param_1_00 + 0x26) = param_2;
-      *(short *)(param_1_00 + 0x2a) = param_1;
-      *(char *)(param_1_00 + 0x27) = param_4;
-      *(char *)(param_1_00 + 0x28) = param_3;
+    index += 1;
+    if (*(unsigned char *)(entry + 0x26) == 0xFF) {
+      *(char *)(entry + 0x26) = value1;
+      *(short *)(entry + 0x2A) = value4;
+      *(char *)(entry + 0x27) = value2;
+      *(char *)(entry + 0x28) = value3;
       return;
     }
-    *(u_char*)&param_1_00 += 0x6;
-  } while (iVar1 < 0x3);
-  return;
+    *(unsigned char *)&entry += 6;
+  } while (index < 3);
 }
 

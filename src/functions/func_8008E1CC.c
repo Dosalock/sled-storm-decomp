@@ -1,13 +1,13 @@
-#include "..\include\context.h"
-
 int func_8008E1CC(void) {
-  unsigned int iVar1;
-  unsigned int uVar2;
+  unsigned int result;
+  unsigned int value;
+  int *base = D_800EA590;
+  unsigned int index = D_800C1354 & 0xF;
 
-  uVar2 = func_8008EBCC((&D_800EA590)[D_800C1354 & 0xF], 0, 0);
-  iVar1 = 0;
-  if (uVar2 != 0) {
-    iVar1 = *(int *)(uVar2 + 4);
+  value = func_8008EBCC(base[index], 0, 0);
+  result = 0;
+  if (value != 0) {
+    result = *(int *)(value + 4);
   }
-  return iVar1;
+  return result;
 }

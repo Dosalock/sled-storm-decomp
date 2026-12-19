@@ -34,3 +34,40 @@ Also emulators with debuggers like [No$psx emulator](https://problemkaputt.de/ps
 * [Tetracorp](https://tetracorp.github.io/tokimeki-memorial/) ghidra_psx_ldr and general decomp guides
 * [Decompedia](https://wiki.deco.mp)
 * [Made Up Of Wires](https://www.youtube.com/@made-up-of-wires) - streams sotn decompilations on yt
+
+### Locally verified C matches
+
+The first exhaustive pass over the smallest `3DBC` candidates added 43 exact
+function matches covering 620 target bytes. The batch includes the corrected
+existing drafts `func_8002D544`, `func_8002D588`, `func_800135BC`, and
+`func_8003A534`, plus 39 one-to-five-instruction assembly-only functions.
+The exact addresses, target hashes and input fingerprints are in
+`progress.json`; the generated map currently shows 45 locally compared
+functions, including the previously verified `GetClut` and `func_8008F4D0`
+cases.
+
+Every function in this batch was compiled through a local decomp.me Docker
+`cromper` `/compile` request, its target was assembled through `/assemble`, and
+the returned ELF objects were compared through `/diff`. All scores were zero.
+The common preset was PS1 `psyq4.3` with
+`-O2 -g0 -fsigned-char -mel -G0`; `func_8003A534` required `-G8` instead of
+`-G0`. Applicable `gcc2.7.2-psx`, `gcc2.8.0-psx`, `gcc2.8.1-psx`, and
+`gcc2.95.2-psx` presets were also tried, but only exact local scores are
+recorded as matches. This is function-level evidence, not a linked game build
+or proof of original compiler identity.
+
+The earlier `func_8008F4D0` match remains represented by
+`src/functions/func_8008F4D0.c`: `psyq4.3` with the common flags scored
+`0/1400` against its assembled 56-byte target. To repeat a comparison, start
+`cromper`, download the relevant compiler asset, post source and context to
+`/compile`, assemble the target through `/assemble`, and pass both returned ELF
+objects to `/diff`.
+
+Current close drafts remain drafts: the portable `func_8008E1CC` restructuring
+scores `60/2000` with `psyq4.3`; its remaining difference is only the scheduling
+of the two global-address setup instructions. Historical `func_8007E668`
+evidence remains scratch evidence while the repository's current source has
+not reproduced it. `func_8008F464` is a one-instruction tail fragment without
+a return, `func_80093B84` is an unrepresentable `break` target, and
+`func_80099B30` writes `$gp` directly; these are concrete blockers rather than
+local matches.

@@ -1,0 +1,594 @@
+{
+  "schema_version": 1,
+  "entries": [
+    {
+      "address": "0x800135BC",
+      "status": "local",
+      "target_size": 84,
+      "target_sha256": "eaf35595115e4171109c0ddc93fa9e88d0cd653fc2b674239426c0901433fc5f",
+      "source": "src/functions/func_800135BC.c",
+      "evidence": "Local decomp.me Docker cromper: psyq4.3 with -O2 -g0 -fsigned-char -mel -G0 scored 0/2100 against the assembled 84-byte target.",
+      "fingerprints": {
+        "src/functions/func_800135BC.c": "8a0ba87d09dafcc9d7b52dfce4c4b9ef420de5e1ece10ce3594a50bed4a88f4f",
+        "src/include/context.h": "32e3150bdad9b3f8aea55e001530549eb2a440a6a0d891edd01d22ae8addef0e"
+      }
+    },
+    {
+      "address": "0x8002BD6C",
+      "status": "local",
+      "target_size": 8,
+      "target_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+      "source": "src/functions/func_8002BD6C.c",
+      "evidence": "Local decomp.me Docker cromper: psyq4.3 with -O2 -g0 -fsigned-char -mel -G0 scored 0/200 against the assembled 8-byte target.",
+      "fingerprints": {
+        "src/functions/func_8002BD6C.c": "5eb22e6dea10544df9080e3a74619690f96f5d1e5bc0c804521ef45a9f23e399",
+        "src/include/context.h": "32e3150bdad9b3f8aea55e001530549eb2a440a6a0d891edd01d22ae8addef0e"
+      }
+    },
+    {
+      "address": "0x8002D544",
+      "status": "local",
+      "target_size": 68,
+      "target_sha256": "4cdd25f2fecb1968f5303853ce947dc361b39e9e8bad669935181bd46b6da848",
+      "source": "src/functions/func_8002D544.c",
+      "evidence": "Local decomp.me Docker cromper: psyq4.3 with -O2 -g0 -fsigned-char -mel -G0 scored 0/1700 against the assembled 68-byte target.",
+      "fingerprints": {
+        "src/functions/func_8002D544.c": "79d309e0ab2187fee22648a3df1bae168de0f7047dd987d86b881015e60fba4f",
+        "src/include/context.h": "32e3150bdad9b3f8aea55e001530549eb2a440a6a0d891edd01d22ae8addef0e"
+      }
+    },
+    {
+      "address": "0x8002D588",
+      "status": "local",
+      "target_size": 36,
+      "target_sha256": "b7471550f9ea1cc62919ee143ba6731e2d62feeea2afc86d955223350367c59a",
+      "source": "src/functions/func_8002D588.c",
+      "evidence": "Local decomp.me Docker cromper: psyq4.3 with -O2 -g0 -fsigned-char -mel -G0 scored 0/900 against the assembled 36-byte target.",
+      "fingerprints": {
+        "src/functions/func_8002D588.c": "1895a8f34eca301233e4d2293acd26512c3c3cdbbf77dd6d7a14a0ebf511ac27",
+        "src/include/context.h": "32e3150bdad9b3f8aea55e001530549eb2a440a6a0d891edd01d22ae8addef0e"
+      }
+    },
+    {
+      "address": "0x80033144",
+      "status": "local",
+      "target_size": 8,
+      "target_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+      "source": "src/functions/func_80033144.c",
+      "evidence": "Local decomp.me Docker cromper: psyq4.3 with -O2 -g0 -fsigned-char -mel -G0 scored 0/200 against the assembled 8-byte target.",
+      "fingerprints": {
+        "src/functions/func_80033144.c": "ed18696d1c3a0130319dead9390aa003e1a4e91304a45d71449e9ad44511e29b",
+        "src/include/context.h": "32e3150bdad9b3f8aea55e001530549eb2a440a6a0d891edd01d22ae8addef0e"
+      }
+    },
+    {
+      "address": "0x8003A534",
+      "status": "local",
+      "target_size": 104,
+      "target_sha256": "dc0436de1b92aa119d0ebba5fba52f9448ec7dbaae2e391b1cbb9eaa25562cea",
+      "source": "src/functions/func_8003A534.c",
+      "evidence": "Local decomp.me Docker cromper: psyq4.3 with -O2 -g0 -fsigned-char -mel -G8 scored 0/2600 against the assembled 104-byte target.",
+      "fingerprints": {
+        "src/functions/func_8003A534.c": "6bd7cd6311958f7f7b488fadd824342e76e0537657e8b4b7d83a59d6ffe84cb1",
+        "src/include/context.h": "32e3150bdad9b3f8aea55e001530549eb2a440a6a0d891edd01d22ae8addef0e"
+      }
+    },
+    {
+      "address": "0x8003A59C",
+      "status": "local",
+      "target_size": 8,
+      "target_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+      "source": "src/functions/func_8003A59C.c",
+      "evidence": "Local decomp.me Docker cromper: psyq4.3 with -O2 -g0 -fsigned-char -mel -G0 scored 0/200 against the assembled 8-byte target.",
+      "fingerprints": {
+        "src/functions/func_8003A59C.c": "b628ffc3438267c9e83472ad9082882a4cc8af2763260f0837ef123989a4941f",
+        "src/include/context.h": "32e3150bdad9b3f8aea55e001530549eb2a440a6a0d891edd01d22ae8addef0e"
+      }
+    },
+    {
+      "address": "0x8003AE9C",
+      "status": "local",
+      "target_size": 8,
+      "target_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+      "source": "src/functions/func_8003AE9C.c",
+      "evidence": "Local decomp.me Docker cromper: psyq4.3 with -O2 -g0 -fsigned-char -mel -G0 scored 0/200 against the assembled 8-byte target.",
+      "fingerprints": {
+        "src/functions/func_8003AE9C.c": "9d2513f9543e9f9bbaf0f9a2ea5f6b0beb85515ffa229b1a056a7b603386a5ff",
+        "src/include/context.h": "32e3150bdad9b3f8aea55e001530549eb2a440a6a0d891edd01d22ae8addef0e"
+      }
+    },
+    {
+      "address": "0x8003CC8C",
+      "status": "local",
+      "target_size": 8,
+      "target_sha256": "207819bf4ebe30789debac4affc1a07c833e14f530eef04dc87a6cf369209b43",
+      "source": "src/functions/func_8003CC8C.c",
+      "evidence": "Local decomp.me Docker cromper: psyq4.3 with -O2 -g0 -fsigned-char -mel -G0 scored 0/200 against the assembled 8-byte target.",
+      "fingerprints": {
+        "src/functions/func_8003CC8C.c": "e134c09d9931d549551bedf956c9ed64e76a5504a8627c087a6697e60e59a1e4",
+        "src/include/context.h": "32e3150bdad9b3f8aea55e001530549eb2a440a6a0d891edd01d22ae8addef0e"
+      }
+    },
+    {
+      "address": "0x8003CCF8",
+      "status": "local",
+      "target_size": 8,
+      "target_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+      "source": "src/functions/func_8003CCF8.c",
+      "evidence": "Local decomp.me Docker cromper: psyq4.3 with -O2 -g0 -fsigned-char -mel -G0 scored 0/200 against the assembled 8-byte target.",
+      "fingerprints": {
+        "src/functions/func_8003CCF8.c": "2f240731f4c76f421bf18132b105c66be6d12abc41a0074111d541736a241985",
+        "src/include/context.h": "32e3150bdad9b3f8aea55e001530549eb2a440a6a0d891edd01d22ae8addef0e"
+      }
+    },
+    {
+      "address": "0x8003CD00",
+      "status": "local",
+      "target_size": 8,
+      "target_sha256": "207819bf4ebe30789debac4affc1a07c833e14f530eef04dc87a6cf369209b43",
+      "source": "src/functions/func_8003CD00.c",
+      "evidence": "Local decomp.me Docker cromper: psyq4.3 with -O2 -g0 -fsigned-char -mel -G0 scored 0/200 against the assembled 8-byte target.",
+      "fingerprints": {
+        "src/functions/func_8003CD00.c": "38a429cd6c44c195ed6f9f7c39f853d21ebb0183656d20bce2a2d9ff46cbc35c",
+        "src/include/context.h": "32e3150bdad9b3f8aea55e001530549eb2a440a6a0d891edd01d22ae8addef0e"
+      }
+    },
+    {
+      "address": "0x8003CD08",
+      "status": "local",
+      "target_size": 8,
+      "target_sha256": "207819bf4ebe30789debac4affc1a07c833e14f530eef04dc87a6cf369209b43",
+      "source": "src/functions/func_8003CD08.c",
+      "evidence": "Local decomp.me Docker cromper: psyq4.3 with -O2 -g0 -fsigned-char -mel -G0 scored 0/200 against the assembled 8-byte target.",
+      "fingerprints": {
+        "src/functions/func_8003CD08.c": "a9ff22b947618638ffd5e9677326e875e7858dfba7608043e45dbe8d84e8a0f5",
+        "src/include/context.h": "32e3150bdad9b3f8aea55e001530549eb2a440a6a0d891edd01d22ae8addef0e"
+      }
+    },
+    {
+      "address": "0x8003CF70",
+      "status": "local",
+      "target_size": 8,
+      "target_sha256": "207819bf4ebe30789debac4affc1a07c833e14f530eef04dc87a6cf369209b43",
+      "source": "src/functions/func_8003CF70.c",
+      "evidence": "Local decomp.me Docker cromper: psyq4.3 with -O2 -g0 -fsigned-char -mel -G0 scored 0/200 against the assembled 8-byte target.",
+      "fingerprints": {
+        "src/functions/func_8003CF70.c": "949217aa12060f3f380986a7585c465d59ad57d61de7eaa01f84ca396dff110d",
+        "src/include/context.h": "32e3150bdad9b3f8aea55e001530549eb2a440a6a0d891edd01d22ae8addef0e"
+      }
+    },
+    {
+      "address": "0x8004DC18",
+      "status": "local",
+      "target_size": 8,
+      "target_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+      "source": "src/functions/func_8004DC18.c",
+      "evidence": "Local decomp.me Docker cromper: psyq4.3 with -O2 -g0 -fsigned-char -mel -G0 scored 0/200 against the assembled 8-byte target.",
+      "fingerprints": {
+        "src/functions/func_8004DC18.c": "c4b61889379d686525b6d4e9409ef233db7859fe6d01d44e65ff62ed6c00ae25",
+        "src/include/context.h": "32e3150bdad9b3f8aea55e001530549eb2a440a6a0d891edd01d22ae8addef0e"
+      }
+    },
+    {
+      "address": "0x800521B0",
+      "status": "local",
+      "target_size": 8,
+      "target_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+      "source": "src/functions/func_800521B0.c",
+      "evidence": "Local decomp.me Docker cromper: psyq4.3 with -O2 -g0 -fsigned-char -mel -G0 scored 0/200 against the assembled 8-byte target.",
+      "fingerprints": {
+        "src/functions/func_800521B0.c": "c0e5e389b6bdf469c18b7e0a07919ad5833b63c6e6d64818cb57da516cf96e72",
+        "src/include/context.h": "32e3150bdad9b3f8aea55e001530549eb2a440a6a0d891edd01d22ae8addef0e"
+      }
+    },
+    {
+      "address": "0x80053284",
+      "status": "local",
+      "target_size": 8,
+      "target_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+      "source": "src/functions/func_80053284.c",
+      "evidence": "Local decomp.me Docker cromper: psyq4.3 with -O2 -g0 -fsigned-char -mel -G0 scored 0/200 against the assembled 8-byte target.",
+      "fingerprints": {
+        "src/functions/func_80053284.c": "44c9f77c3b35892de090fdda67aa66a695ce1c211dde3a7f7d734009c1e00e20",
+        "src/include/context.h": "32e3150bdad9b3f8aea55e001530549eb2a440a6a0d891edd01d22ae8addef0e"
+      }
+    },
+    {
+      "address": "0x80056B84",
+      "status": "local",
+      "target_size": 8,
+      "target_sha256": "cc2f57dc1c5c5ee329396057543d3064afa7123e129c2762a785689020b6ff60",
+      "source": "src/functions/func_80056B84.c",
+      "evidence": "Local decomp.me Docker cromper: psyq4.3 with -O2 -g0 -fsigned-char -mel -G0 scored 0/200 against the assembled 8-byte target.",
+      "fingerprints": {
+        "src/functions/func_80056B84.c": "f4c9e86c5e41ada3c54f6b54075c27c6ea639617270f95926218c76217444f51",
+        "src/include/context.h": "32e3150bdad9b3f8aea55e001530549eb2a440a6a0d891edd01d22ae8addef0e"
+      }
+    },
+    {
+      "address": "0x800596C4",
+      "status": "local",
+      "target_size": 8,
+      "target_sha256": "207819bf4ebe30789debac4affc1a07c833e14f530eef04dc87a6cf369209b43",
+      "source": "src/functions/func_800596C4.c",
+      "evidence": "Local decomp.me Docker cromper: psyq4.3 with -O2 -g0 -fsigned-char -mel -G0 scored 0/200 against the assembled 8-byte target.",
+      "fingerprints": {
+        "src/functions/func_800596C4.c": "e89a48ce393ae9173304f48e77f6756b7e11db74f685159cb20166523ac64e07",
+        "src/include/context.h": "32e3150bdad9b3f8aea55e001530549eb2a440a6a0d891edd01d22ae8addef0e"
+      }
+    },
+    {
+      "address": "0x800596CC",
+      "status": "local",
+      "target_size": 8,
+      "target_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+      "source": "src/functions/func_800596CC.c",
+      "evidence": "Local decomp.me Docker cromper: psyq4.3 with -O2 -g0 -fsigned-char -mel -G0 scored 0/200 against the assembled 8-byte target.",
+      "fingerprints": {
+        "src/functions/func_800596CC.c": "d394070255d147929cb6e2ab1719a19927e2ff19ee96f8a0fc1d84bdf19619d8",
+        "src/include/context.h": "32e3150bdad9b3f8aea55e001530549eb2a440a6a0d891edd01d22ae8addef0e"
+      }
+    },
+    {
+      "address": "0x80059B2C",
+      "status": "local",
+      "target_size": 8,
+      "target_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+      "source": "src/functions/func_80059B2C.c",
+      "evidence": "Local decomp.me Docker cromper: psyq4.3 with -O2 -g0 -fsigned-char -mel -G0 scored 0/200 against the assembled 8-byte target.",
+      "fingerprints": {
+        "src/functions/func_80059B2C.c": "8b492322a53404f8898a0141be486e4f6610837b13759d438ca942ed086e1b2e",
+        "src/include/context.h": "32e3150bdad9b3f8aea55e001530549eb2a440a6a0d891edd01d22ae8addef0e"
+      }
+    },
+    {
+      "address": "0x8005A0B8",
+      "status": "local",
+      "target_size": 8,
+      "target_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+      "source": "src/functions/func_8005A0B8.c",
+      "evidence": "Local decomp.me Docker cromper: psyq4.3 with -O2 -g0 -fsigned-char -mel -G0 scored 0/200 against the assembled 8-byte target.",
+      "fingerprints": {
+        "src/functions/func_8005A0B8.c": "da518a810cd7750a857df6ab2e9c700384c751188b474fa958a43941bdccfcfa",
+        "src/include/context.h": "32e3150bdad9b3f8aea55e001530549eb2a440a6a0d891edd01d22ae8addef0e"
+      }
+    },
+    {
+      "address": "0x8005A0C0",
+      "status": "local",
+      "target_size": 8,
+      "target_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+      "source": "src/functions/func_8005A0C0.c",
+      "evidence": "Local decomp.me Docker cromper: psyq4.3 with -O2 -g0 -fsigned-char -mel -G0 scored 0/200 against the assembled 8-byte target.",
+      "fingerprints": {
+        "src/functions/func_8005A0C0.c": "2825e95eb6d7e1ef4769e95772c14413501680fae88e08278ffacb8195dc1d06",
+        "src/include/context.h": "32e3150bdad9b3f8aea55e001530549eb2a440a6a0d891edd01d22ae8addef0e"
+      }
+    },
+    {
+      "address": "0x8005EE5C",
+      "status": "local",
+      "target_size": 8,
+      "target_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+      "source": "src/functions/func_8005EE5C.c",
+      "evidence": "Local decomp.me Docker cromper: psyq4.3 with -O2 -g0 -fsigned-char -mel -G0 scored 0/200 against the assembled 8-byte target.",
+      "fingerprints": {
+        "src/functions/func_8005EE5C.c": "c578b74bfe3f3b763f45e71fb85816c2043960608d5d61777fd168de88a4e07e",
+        "src/include/context.h": "32e3150bdad9b3f8aea55e001530549eb2a440a6a0d891edd01d22ae8addef0e"
+      }
+    },
+    {
+      "address": "0x8005F5DC",
+      "status": "local",
+      "target_size": 8,
+      "target_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+      "source": "src/functions/func_8005F5DC.c",
+      "evidence": "Local decomp.me Docker cromper: psyq4.3 with -O2 -g0 -fsigned-char -mel -G0 scored 0/200 against the assembled 8-byte target.",
+      "fingerprints": {
+        "src/functions/func_8005F5DC.c": "4e3e5030ec26a2d58c411c79dc12e9641183ce0bfdcf369d6c234555fe563bbb",
+        "src/include/context.h": "32e3150bdad9b3f8aea55e001530549eb2a440a6a0d891edd01d22ae8addef0e"
+      }
+    },
+    {
+      "address": "0x80071A84",
+      "status": "local",
+      "target_size": 8,
+      "target_sha256": "5ce5ad86d452c4d2422bd63e15223d5d6b3dfb77f224a88c1f476e9fb34e359d",
+      "source": "src/functions/func_80071A84.c",
+      "evidence": "Local decomp.me Docker cromper: psyq4.3 with -O2 -g0 -fsigned-char -mel -G0 scored 0/200 against the assembled 8-byte target.",
+      "fingerprints": {
+        "src/functions/func_80071A84.c": "2ee799dcc57b28677a53a9b1482b6be9fd086e4ed045fbea819ef1af915e21b7",
+        "src/include/context.h": "32e3150bdad9b3f8aea55e001530549eb2a440a6a0d891edd01d22ae8addef0e"
+      }
+    },
+    {
+      "address": "0x80075990",
+      "status": "local",
+      "target_size": 8,
+      "target_sha256": "207819bf4ebe30789debac4affc1a07c833e14f530eef04dc87a6cf369209b43",
+      "source": "src/functions/func_80075990.c",
+      "evidence": "Local decomp.me Docker cromper: psyq4.3 with -O2 -g0 -fsigned-char -mel -G0 scored 0/200 against the assembled 8-byte target.",
+      "fingerprints": {
+        "src/functions/func_80075990.c": "a918b71511114af106e6ad110318aae98c4e18be9803099cc31ed55f509e36ce",
+        "src/include/context.h": "32e3150bdad9b3f8aea55e001530549eb2a440a6a0d891edd01d22ae8addef0e"
+      }
+    },
+    {
+      "address": "0x80075998",
+      "status": "local",
+      "target_size": 8,
+      "target_sha256": "207819bf4ebe30789debac4affc1a07c833e14f530eef04dc87a6cf369209b43",
+      "source": "src/functions/func_80075998.c",
+      "evidence": "Local decomp.me Docker cromper: psyq4.3 with -O2 -g0 -fsigned-char -mel -G0 scored 0/200 against the assembled 8-byte target.",
+      "fingerprints": {
+        "src/functions/func_80075998.c": "89fcfd8ffa82f981aa1f2a6d7cfd6bf91146693b8fb5a189b103745cb9435b09",
+        "src/include/context.h": "32e3150bdad9b3f8aea55e001530549eb2a440a6a0d891edd01d22ae8addef0e"
+      }
+    },
+    {
+      "address": "0x80078630",
+      "status": "local",
+      "target_size": 8,
+      "target_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+      "source": "src/functions/func_80078630.c",
+      "evidence": "Local decomp.me Docker cromper: psyq4.3 with -O2 -g0 -fsigned-char -mel -G0 scored 0/200 against the assembled 8-byte target.",
+      "fingerprints": {
+        "src/functions/func_80078630.c": "0822c32d19f5235158023caeaf678d247cc610c343e028db9964e65ec83f8d9e",
+        "src/include/context.h": "32e3150bdad9b3f8aea55e001530549eb2a440a6a0d891edd01d22ae8addef0e"
+      }
+    },
+    {
+      "address": "0x800786EC",
+      "status": "local",
+      "target_size": 8,
+      "target_sha256": "207819bf4ebe30789debac4affc1a07c833e14f530eef04dc87a6cf369209b43",
+      "source": "src/functions/func_800786EC.c",
+      "evidence": "Local decomp.me Docker cromper: psyq4.3 with -O2 -g0 -fsigned-char -mel -G0 scored 0/200 against the assembled 8-byte target.",
+      "fingerprints": {
+        "src/functions/func_800786EC.c": "7bbcb5fcb0bf657f60da7d3ef8849a7c28075b8bfa120517f2e475c2ae2cf0c1",
+        "src/include/context.h": "32e3150bdad9b3f8aea55e001530549eb2a440a6a0d891edd01d22ae8addef0e"
+      }
+    },
+    {
+      "address": "0x800786F4",
+      "status": "local",
+      "target_size": 8,
+      "target_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+      "source": "src/functions/func_800786F4.c",
+      "evidence": "Local decomp.me Docker cromper: psyq4.3 with -O2 -g0 -fsigned-char -mel -G0 scored 0/200 against the assembled 8-byte target.",
+      "fingerprints": {
+        "src/functions/func_800786F4.c": "91a3f26a4af6e37cb66916fc9ebe8891ea057ac1000ef635270406af1b191920",
+        "src/include/context.h": "32e3150bdad9b3f8aea55e001530549eb2a440a6a0d891edd01d22ae8addef0e"
+      }
+    },
+    {
+      "address": "0x80078730",
+      "status": "local",
+      "target_size": 8,
+      "target_sha256": "207819bf4ebe30789debac4affc1a07c833e14f530eef04dc87a6cf369209b43",
+      "source": "src/functions/func_80078730.c",
+      "evidence": "Local decomp.me Docker cromper: psyq4.3 with -O2 -g0 -fsigned-char -mel -G0 scored 0/200 against the assembled 8-byte target.",
+      "fingerprints": {
+        "src/functions/func_80078730.c": "25d4cbf4dccab1f4c5f1d97ad269945411034786f473a185351af4a7ba4f0e17",
+        "src/include/context.h": "32e3150bdad9b3f8aea55e001530549eb2a440a6a0d891edd01d22ae8addef0e"
+      }
+    },
+    {
+      "address": "0x80078738",
+      "status": "local",
+      "target_size": 8,
+      "target_sha256": "207819bf4ebe30789debac4affc1a07c833e14f530eef04dc87a6cf369209b43",
+      "source": "src/functions/func_80078738.c",
+      "evidence": "Local decomp.me Docker cromper: psyq4.3 with -O2 -g0 -fsigned-char -mel -G0 scored 0/200 against the assembled 8-byte target.",
+      "fingerprints": {
+        "src/functions/func_80078738.c": "997f4672230202240927586420697c59be97d3e591a4e5a4c60cd9f9a1dbcfbc",
+        "src/include/context.h": "32e3150bdad9b3f8aea55e001530549eb2a440a6a0d891edd01d22ae8addef0e"
+      }
+    },
+    {
+      "address": "0x8007E668",
+      "status": "scratch",
+      "target_size": 108,
+      "target_sha256": "ae6a2b28c0e01eb18459c70bf25329451403a89ac99a017a113fb3c39be05402",
+      "source": "src/functions/func_8007E668.c",
+      "evidence": "Saved decomp.me object and relocation records match its target."
+    },
+    {
+      "address": "0x80082660",
+      "status": "local",
+      "target_size": 24,
+      "target_sha256": "879cc65128f4db04b58c281f0867c888d51875da3e7ff5bbb309a1595a4f2457",
+      "source": "src/functions/func_80082660.c",
+      "evidence": "GetClut: local GCC 2.7.2, maspsx and GNU as produced the original 24 bytes.",
+      "fingerprints": {
+        "src/functions/func_80082660.c": "e3ec7058ca7d93c2f03ab24d5e312d1fd7d22f34f2624c95b2b5c4fe40cf981a",
+        "src/include/context.h": "27f0938d7a064c4f1a68e5c5d7ad3ee9c642b66ff2359351beb84de51390ebfb"
+      }
+    },
+    {
+      "address": "0x80084820",
+      "status": "scratch",
+      "target_size": 108,
+      "target_sha256": "43e198526fe2276f14d6c2971168c7a8c4ed598a254df63deaf1aece7c06bf18",
+      "source": "src/functions/func_80084820.c",
+      "evidence": "Saved decomp.me object and relocation records match its target."
+    },
+    {
+      "address": "0x8008666C",
+      "status": "scratch",
+      "target_size": 260,
+      "target_sha256": "0a1c7f9f7ebeb18dbab609cb4fd849c837d080e6c69147c0b0ae91235a9d8c9b",
+      "source": "src/CdIntToPos.c",
+      "evidence": "Saved CdIntToPos object bytes match the original executable; no relocations."
+    },
+    {
+      "address": "0x800890D8",
+      "status": "local",
+      "target_size": 12,
+      "target_sha256": "6e858a1dcb7a2a22e0fb2bc4f8208f80ac219e47cce678ed91fbfb091f09a528",
+      "source": "src/functions/func_800890D8.c",
+      "evidence": "Local decomp.me Docker cromper: psyq4.3 with -O2 -g0 -fsigned-char -mel -G0 scored 0/300 against the assembled 12-byte target.",
+      "fingerprints": {
+        "src/functions/func_800890D8.c": "0d766ea56c1df1a632dee4fe7a7e31022dbd02c199ea7480fb4ff932039b5341",
+        "src/include/context.h": "32e3150bdad9b3f8aea55e001530549eb2a440a6a0d891edd01d22ae8addef0e"
+      }
+    },
+    {
+      "address": "0x8008DBF8",
+      "status": "local",
+      "target_size": 8,
+      "target_sha256": "207819bf4ebe30789debac4affc1a07c833e14f530eef04dc87a6cf369209b43",
+      "source": "src/functions/func_8008DBF8.c",
+      "evidence": "Local decomp.me Docker cromper: psyq4.3 with -O2 -g0 -fsigned-char -mel -G0 scored 0/200 against the assembled 8-byte target.",
+      "fingerprints": {
+        "src/functions/func_8008DBF8.c": "463d87e35c4bd12db1ffb2b2917028a8013749a81b744b7a112c5b42cf12f27a",
+        "src/include/context.h": "32e3150bdad9b3f8aea55e001530549eb2a440a6a0d891edd01d22ae8addef0e"
+      }
+    },
+    {
+      "address": "0x8008DC00",
+      "status": "draft",
+      "source": "src/work_in_progress/func_8008DC00.c"
+    },
+    {
+      "address": "0x8008E1CC",
+      "status": "scratch",
+      "target_size": 80,
+      "target_sha256": "b97aca096bb46379600adcc0a0d326bd9c5a4268f5e5ddca4f045f1f13877714",
+      "source": "src/functions/func_8008E1CC.c",
+      "evidence": "Saved decomp.me object and relocation records match its target."
+    },
+    {
+      "address": "0x8008E2A4",
+      "status": "local",
+      "target_size": 12,
+      "target_sha256": "455dd425447d561d51feb42209d0bc3a31d56772b1f29af73c61c3e971fb4412",
+      "source": "src/functions/func_8008E2A4.c",
+      "evidence": "Local decomp.me Docker cromper: psyq4.3 with -O2 -g0 -fsigned-char -mel -G0 scored 0/300 against the assembled 12-byte target.",
+      "fingerprints": {
+        "src/functions/func_8008E2A4.c": "8e0f5de728c414aeb2b8b08ae8d8c05927c04ec78abe871efc43610e5093da44",
+        "src/include/context.h": "32e3150bdad9b3f8aea55e001530549eb2a440a6a0d891edd01d22ae8addef0e"
+      }
+    },
+    {
+      "address": "0x8008E30C",
+      "status": "local",
+      "target_size": 12,
+      "target_sha256": "4c5d2c58d25f623cead6954b5e1adc56ff4a184ac6f7d773a391bd534b3ac781",
+      "source": "src/functions/func_8008E30C.c",
+      "evidence": "Local decomp.me Docker cromper: psyq4.3 with -O2 -g0 -fsigned-char -mel -G0 scored 0/300 against the assembled 12-byte target.",
+      "fingerprints": {
+        "src/functions/func_8008E30C.c": "4f5b5028ad5596282e165d635de41e691ccce6b1bef11b8c4b6a50c247b9dfff",
+        "src/include/context.h": "32e3150bdad9b3f8aea55e001530549eb2a440a6a0d891edd01d22ae8addef0e"
+      }
+    },
+    {
+      "address": "0x8008F4D0",
+      "status": "local",
+      "target_size": 56,
+      "target_sha256": "0e733f76290e8f1f3259dcd2baeeda3216ddd04ddf152d2e64f7439bd67a6f43",
+      "source": "src/functions/func_8008F4D0.c",
+      "evidence": "Local decomp.me Docker cromper: psyq4.3 with -O2 -g0 -fsigned-char -mel -G0 scored 0/1400 against the assembled target.",
+      "fingerprints": {
+        "src/functions/func_8008F4D0.c": "12980748b329c8a3894a1ee9e63613e8e3ff978ca86865af9db6bb9eba69fed2"
+      }
+    },
+    {
+      "address": "0x80092C34",
+      "status": "draft",
+      "source": "src/functions/func_80092C34.c"
+    },
+    {
+      "address": "0x800959B8",
+      "status": "local",
+      "target_size": 8,
+      "target_sha256": "5ce5ad86d452c4d2422bd63e15223d5d6b3dfb77f224a88c1f476e9fb34e359d",
+      "source": "src/functions/func_800959B8.c",
+      "evidence": "Local decomp.me Docker cromper: psyq4.3 with -O2 -g0 -fsigned-char -mel -G0 scored 0/200 against the assembled 8-byte target.",
+      "fingerprints": {
+        "src/functions/func_800959B8.c": "a2eb1d92bd60a91b0699eb6e63110c4ddd06615c4063748c00c27f283ab473cd",
+        "src/include/context.h": "32e3150bdad9b3f8aea55e001530549eb2a440a6a0d891edd01d22ae8addef0e"
+      }
+    },
+    {
+      "address": "0x80099080",
+      "status": "local",
+      "target_size": 12,
+      "target_sha256": "23189ae8e244b06dd430f842010bc837f168609a0ce8a6229cf1e70f5ce53883",
+      "source": "src/functions/func_80099080.c",
+      "evidence": "Local decomp.me Docker cromper: psyq4.3 with -O2 -g0 -fsigned-char -mel -G0 scored 0/300 against the assembled 12-byte target.",
+      "fingerprints": {
+        "src/functions/func_80099080.c": "78c2f248f9304feabbf28c8875d48d893190a616cc3366ec3cf52b23a1151363",
+        "src/include/context.h": "32e3150bdad9b3f8aea55e001530549eb2a440a6a0d891edd01d22ae8addef0e"
+      }
+    },
+    {
+      "address": "0x8009A4E4",
+      "status": "local",
+      "target_size": 8,
+      "target_sha256": "207819bf4ebe30789debac4affc1a07c833e14f530eef04dc87a6cf369209b43",
+      "source": "src/functions/func_8009A4E4.c",
+      "evidence": "Local decomp.me Docker cromper: psyq4.3 with -O2 -g0 -fsigned-char -mel -G0 scored 0/200 against the assembled 8-byte target.",
+      "fingerprints": {
+        "src/functions/func_8009A4E4.c": "d8b55c8419a48ff5118cce15d1f3f3bf55daec45cd7057dd93a8702456cd7a19",
+        "src/include/context.h": "32e3150bdad9b3f8aea55e001530549eb2a440a6a0d891edd01d22ae8addef0e"
+      }
+    },
+    {
+      "address": "0x8009A91C",
+      "status": "local",
+      "target_size": 8,
+      "target_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+      "source": "src/functions/func_8009A91C.c",
+      "evidence": "Local decomp.me Docker cromper: psyq4.3 with -O2 -g0 -fsigned-char -mel -G0 scored 0/200 against the assembled 8-byte target.",
+      "fingerprints": {
+        "src/functions/func_8009A91C.c": "faf8efb78f10b8a3624ae8d8ae65089613ee985863ac73d6eeba2b1d54003330",
+        "src/include/context.h": "32e3150bdad9b3f8aea55e001530549eb2a440a6a0d891edd01d22ae8addef0e"
+      }
+    },
+    {
+      "address": "0x8009BE7C",
+      "status": "local",
+      "target_size": 8,
+      "target_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+      "source": "src/functions/func_8009BE7C.c",
+      "evidence": "Local decomp.me Docker cromper: psyq4.3 with -O2 -g0 -fsigned-char -mel -G0 scored 0/200 against the assembled 8-byte target.",
+      "fingerprints": {
+        "src/functions/func_8009BE7C.c": "e967bc95ce6d8e14c72e50f816f92ddf3fc5b890cd7748d5f1211472df00f49e",
+        "src/include/context.h": "32e3150bdad9b3f8aea55e001530549eb2a440a6a0d891edd01d22ae8addef0e"
+      }
+    },
+    {
+      "address": "0x8009C6FC",
+      "status": "local",
+      "target_size": 8,
+      "target_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+      "source": "src/functions/func_8009C6FC.c",
+      "evidence": "Local decomp.me Docker cromper: psyq4.3 with -O2 -g0 -fsigned-char -mel -G0 scored 0/200 against the assembled 8-byte target.",
+      "fingerprints": {
+        "src/functions/func_8009C6FC.c": "1f0f82164c37468c83ed514d52e0846a3de341665da735f659cfda3cab35d650",
+        "src/include/context.h": "32e3150bdad9b3f8aea55e001530549eb2a440a6a0d891edd01d22ae8addef0e"
+      }
+    },
+    {
+      "address": "0x8009D4D0",
+      "status": "scratch",
+      "target_size": 120,
+      "target_sha256": "3a1bee3d7c848a5c726193677fc43d2c4be3e2edf4772dd4225b5d8ce61437f9",
+      "source": "src/functions/func_8009D4D0.c",
+      "evidence": "Saved decomp.me object and relocation records match its target; scratch context differs from source."
+    },
+    {
+      "address": "0x8009E74C",
+      "status": "local",
+      "target_size": 8,
+      "target_sha256": "9551f2e22426c0ef38657b0ae7289d100e7d495c6f17cd81cbc78cddb68f81ee",
+      "source": "src/functions/func_8009E74C.c",
+      "evidence": "Local decomp.me Docker cromper: psyq4.3 with -O2 -g0 -fsigned-char -mel -G0 scored 0/200 against the assembled 8-byte target.",
+      "fingerprints": {
+        "src/functions/func_8009E74C.c": "be9c7351e4b22d475c0ab1625e1e28df0470b46027ea55f78b70602522b3049e",
+        "src/include/context.h": "32e3150bdad9b3f8aea55e001530549eb2a440a6a0d891edd01d22ae8addef0e"
+      }
+    }
+  ]
+}
